@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elara Developments – Luxury Living Redefined</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR (injected by components.js) ===== -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+   <video class="hero-img" id="heroVideo" autoplay muted loop playsinline>
+  <source src="./assets/3D_Visualization___Al-Hammad_City___3D_Architectural___housing_scheme___3D_Animation_housing_society(720p).mp4" type="video/mp4">
+</video>
+      <div class="hero-overlay"></div>
+      
+    </div>
+    <!-- <div class="hero-content">
+      <p class="hero-eyebrow reveal-up">ELARA DEVELOPMENTS</p>
+      <h1 class="hero-title reveal-up delay-1">The<br/><em>Standard</em> of<br/>Premium Living</h1>
+      <p class="hero-desc reveal-up delay-2">Beacon Associates is a reputable real estate development and construction company, delivering high-quality residential, commercial, and mixed-use developments.
+With a strong commitment to excellence, integrity, and professionalism, we provide complete solutions aligned with modern standards of quality, safety, and design.</p>
+      <div class="hero-btns reveal-up delay-3">
+        <a href="#properties" class="btn-solid">Explore Properties</a>
+        <a href="#about" class="btn-outline-light">Learn More</a>
+      </div>
+    </div> -->
+    <div class="hero-scroll">
+      <span>Scroll Down</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+ 
+
+  <!-- ===== INTERIOR ACCORDION SECTION ===== -->
+  <section class="interiors" id="about">
+    <div class="interiors-header">
+      <!-- <p class="section-eyebrow">CURATED SPACES</p> -->
+      <h2 class="section-title"> <b> The Standard of Premium Living </b> </h2>
+      <p class="paragraphSection">
+       Beacon Associates is a reputable real estate development and construction company, delivering high-quality residential, commercial, and mixed-use developments.
+With a strong commitment to excellence, integrity, and professionalism, we provide complete solutions aligned with modern standards of quality, safety, and design.
+      </p>
+    </div>
+
+    <div class="interior-accordion">
+
+      <div class="acc-panel active" data-label="Grand Lobby">
+        <img src="./assets/Villas-Street-View-.jpg.jpeg" alt="Grand Lobby" />
+        <div class="acc-overlay">
+          <div class="acc-label">
+            <span class="acc-number">01</span>
+            <h3>Grand Lobby</h3>
+            <p>Where first impressions become lasting memories.</p>
+          </div>
+          <span class="acc-icon">◈</span>
+        </div>
+        <div class="acc-vertical-label">Grand Lobby</div>
+      </div>
+
+      <div class="acc-panel" data-label="Dream Suite">
+        <img src="./assets/Image(2).jpg.jpeg" alt="Dream Suite" />
+        <div class="acc-overlay">
+          <div class="acc-label">
+            <span class="acc-number">02</span>
+            <h3>Dream Suite</h3>
+            <p>Unwind in spaces designed for serenity and style.</p>
+          </div>
+          <span class="acc-icon">◈</span>
+        </div>
+        <div class="acc-vertical-label">Dream Suite</div>
+      </div>
+
+      <div class="acc-panel" data-label="Suite Bath">
+        <img src="./assets/Villas-.jpg.jpeg" alt="Suite Bath" />
+        <div class="acc-overlay">
+          <div class="acc-label">
+            <span class="acc-number">03</span>
+            <h3>Suite Bath</h3>
+            <p>Luxury bathing experience redefined with elegance.</p>
+          </div>
+          <span class="acc-icon">◈</span>
+        </div>
+        <div class="acc-vertical-label">Suite Bath</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROPERTIES ===== -->
+  <section class="properties" id="properties">
+    <div class="container">
+      <div class="properties-header">
+        <h2 class="section-titles">Discover Our Residential Building IN FAISAL HILLS</h2>
+      <a href="projects.html" class="btn-solid">View All Projects</a>
+      <p class="section-eyebrow"> <h2>Our Upcoming Project</h2></p>
+      </div>
+      
+      <div class="property-card">
+        <div class="property-info">
+          
+          <h3>BEACON VILLAS BY BEACON ASSOCIATES</h3>
+          <ul class="property-specs">
+            <li><span>Location</span><strong>To be selected</strong></li>
+            <li><span>Project Type</span><strong>Double Unit Villa</strong></li>
+            <li><span>Floor Stories</span><strong>24</strong></li>
+            <li><span>Number of Units</span><strong>100+</strong></li>
+            <li><span>Basement</span><strong>3</strong></li>
+            <li><span>Unit Sizes</span><strong>8 Marla (3300 Sqft)</strong></li>
+            <li><span>Parking</span><strong>2 Cars</strong></li>
+          </ul>
+        
+        </div>
+        <div class="property-images">
+          <div class="prop-img-main reveal-scale">
+            <img src="./assets/Villas-.jpg.jpeg" alt="Residential Building" />
+          </div>
+          <div class="prop-img-secondary reveal-scale delay-1">
+            <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=600&q=85" alt="Living Room" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <section class="gs-slider" id="gallery">
+
+  <div class="gs-track" id="gsTrack">
+
+    <!-- SLIDE 1 -->
+    <div class="gs-slide active">
+      <img src="./assets/Infinity Mall & Residence.jpeg" alt="Slide 1" class="gs-img"/>
+      <div class="gs-overlay"></div>
+      <div class="gs-content">
+        <h3 class="gs-title">THE RESIDENCES BY ELARA DEVELOPMENTS</h3>
+        <p class="gs-desc">Spacious yet sophisticated residences designed with floor-to-ceiling glazing and adaptable layouts. The skyline becomes a backdrop for decisions, with interiors crafted for focus and presence.</p>
+        <div class="gs-line-bar">
+          <div class="gs-line-fill" id="gsFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="gs-slide">
+      <img src="./assets/Pine Heights.jpeg" alt="Slide 2" class="gs-img"/>
+      <div class="gs-overlay"></div>
+      <div class="gs-content">
+        <h3 class="gs-title">ICONIC ARCHITECTURE, FAISAL HILLS</h3>
+        <p class="gs-desc">Standing 24 floors above Faisal Hills, The Residences commands panoramic views of the Margalla Hills and the capital's ever-growing skyline — a landmark built to last generations.</p>
+        <div class="gs-line-bar">
+          <div class="gs-line-fill" id="gsFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="gs-slide">
+      <img src="./assets/Pine Villas Phase 3.png" alt="Slide 3" class="gs-img"/>
+      <div class="gs-overlay"></div>
+      <div class="gs-content">
+        <h3 class="gs-title">LUXURY INTERIORS, THOUGHTFULLY CRAFTED</h3>
+        <p class="gs-desc">Every unit is finished with premium materials — Italian marble, floor-to-ceiling glazing, and smart home integration. Living spaces designed for the way modern families actually live.</p>
+        <div class="gs-line-bar">
+          <div class="gs-line-fill" id="gsFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="gs-slide">
+      <img src="./assets/Pine Villas Phase 4.png" alt="Slide 4" class="gs-img"/>
+      <div class="gs-overlay"></div>
+      <div class="gs-content">
+        <h3 class="gs-title">A COMMUNITY BUILT AROUND YOUR LIFESTYLE</h3>
+        <p class="gs-desc">From landscaped podium gardens to a fully equipped fitness centre, rooftop lounge, and children's play area — every amenity has been curated for elevated everyday living.</p>
+        <div class="gs-line-bar">
+          <div class="gs-line-fill" id="gsFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="gs-slide">
+      <img src="./assets/Rehman Square .jpg.jpeg" alt="Slide 5" class="gs-img"/>
+      <div class="gs-overlay"></div>
+      <div class="gs-content">
+        <h3 class="gs-title">INVEST WITH CONFIDENCE — ELARA DEVELOPMENTS</h3>
+        <p class="gs-desc">Fully approved by all relevant authorities. Transparent payment plans. Dedicated client relationship managers. Your investment is protected every step of the way.</p>
+        <div class="gs-line-bar">
+          <div class="gs-line-fill" id="gsFill"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /gs-track -->
+
+  <!-- Arrows — bottom right, exactly like screenshot -->
+  <div class="gs-arrows">
+    <button class="gs-btn-prev" id="gsPrev" aria-label="Previous">&#8592;</button>
+    <button class="gs-btn-next" id="gsNext" aria-label="Next">&#8594;</button>
+  </div>
+
+</section>
+<br>
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <div class="container">
+      <p class="section-eyebrow">CLIENT STORIES</p>
+      <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-card active">
+          <div class="testimonial-img">
+            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200&h=200&fit=crop&q=80" alt="Hassan Raza"/>
+          </div>
+          <blockquote>"From documentation to handover, their professionalism stood out. I've invested in multiple projects, and ELARA's work quality and future potential are unmatched."</blockquote>
+          <cite>Hassan Raza — Investor, Dubai UAE</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-img">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&q=80" alt="Fatima Khan"/>
+          </div>
+          <blockquote>"ELARA Developments gave me confidence in real estate investment. Transparent, ethical, and truly focused on client satisfaction at every step."</blockquote>
+          <cite>Fatima Khan — Homeowner, Islamabad</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-img">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80" alt="Zafar Iqbal"/>
+          </div>
+          <blockquote>"The quality of construction and attention to detail is remarkable. A developer that truly delivers on its promises — rare in today's market."</blockquote>
+          <cite>Zafar Iqbal — Investor, London UK</cite>
+        </div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots">
+        <span class="dot active" data-idx="0"></span>
+        <span class="dot" data-idx="1"></span>
+        <span class="dot" data-idx="2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG POSTS ===== -->
+  <section class="blogs" id="media">
+    <div class="container">
+      <p class="section-eyebrow">LATEST NEWS</p>
+      <h2 class="section-title">Featured <em>Posts</em></h2>
+      <div class="blogs-grid">
+        <div class="blog-card reveal-up">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80" alt="Blog 1"/>
+            <span class="blog-tag">Featured</span>
+          </div>
+          <div class="blog-info">
+            <span class="blog-date">Jan 2, 2026</span>
+            <h4>The Launch of The Residences by Elara Developments</h4>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card reveal-up delay-1">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=700&q=80" alt="Blog 2"/>
+            <span class="blog-tag">Featured</span>
+          </div>
+          <div class="blog-info">
+            <span class="blog-date">Aug 9, 2025</span>
+            <h4>From Pakistan to the World, Bringing a Dubai Lifestyle Home</h4>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card reveal-up delay-2">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="Blog 3"/>
+            <span class="blog-tag">Featured</span>
+          </div>
+          <div class="blog-info">
+            <span class="blog-date">Jul 29, 2025</span>
+            <h4>Meet the Mind Behind Elara Developments' Success</h4>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blogs-cta">
+        <a href="#" class="btn-outline-dark">VIEW ALL ARTICLES</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section">
+    <div class="container faq-grid">
+      <div class="faq-left">
+        <p class="section-eyebrow">FAQ'S</p>
+        <h2 class="section-title">Frequently<br/><em>Asked</em> Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">Who is BEACON Assosiates? <span>+</span></button>
+          <div class="faq-answer">
+            <p>BEACON Assosiates is a visionary real estate development company committed to building trust-driven communities and high-value projects. With a deep focus on transparency, purpose, and long-term growth.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What makes BEACON different from other developers? <span>+</span></button>
+          <div class="faq-answer">
+            <p>We don't just sell buildings — we build legacies. Our commitment lies in transparent dealings, investor-focused planning, secure investments, ethical sales practices and trust-building.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is BEACON Assosiates officially approved? <span>+</span></button>
+          <div class="faq-answer">
+            <p>Yes, all our projects are initiated only after proper legal approvals and verification from relevant authorities. We prioritize legal transparency to ensure our clients' investments are fully protected.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How can overseas Pakistanis invest with BEACON? <span>+</span></button>
+          <div class="faq-answer">
+            <p>We offer a secure and streamlined investment process for overseas clients, including verified booking from abroad, dedicated client relationship managers, secure international payment options, and regular project updates.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does BECON offer after-sales service? <span>+</span></button>
+          <div class="faq-answer">
+            <p>Yes, our relationship doesn't end at the sale. We offer dedicated after-sales support, transfer and possession assistance, long-term investment guidance, and re-sales with the consent of the owner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / CTA ===== -->
+  <section class="cta-section" id="contact">
+    <div class="cta-bg">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=85" alt="Luxury Lobby" />
+      <div class="cta-overlay"></div>
+    </div>
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <p class="section-eyebrow light">REGISTER INTEREST</p>
+        <h2 class="cta-title">Designing the Future<br/>of <em>Living</em></h2>
+        <p>Register your interest today and take the first step toward becoming part of a visionary community. Whether you are looking to invest or find your dream home, we invite you to join us.</p>
+      </div>
+      <div class="contact-form">
+        <h3>Step Inside Your Future Home</h3>
+        <div class="form-group">
+          <input type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email address" />
+        </div>
+        <div class="form-group form-row">
+          <select>
+            <option>🇵🇰 +92</option>
+            <option>🇦🇪 +971</option>
+            <option>🇺🇸 +1</option>
+            <option>🇬🇧 +44</option>
+            <option>🇸🇦 +966</option>
+          </select>
+          <input type="tel" placeholder="Phone number" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred mode of contact</label>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="whatsapp" checked/> WhatsApp</label>
+            <label><input type="radio" name="mode" value="call"/> Call</label>
+            <label><input type="radio" name="mode" value="email"/> Email</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Message" rows="3"></textarea>
+        </div>
+        <div class="form-group form-check">
+          <input type="checkbox" id="newsletter"/>
+          <label for="newsletter">I would like to receive latest offers and Blog Posts</label>
+        </div>
+        <button class="btn-solid full-width" id="sendBtn">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+   <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-main">
+
+      <!-- Row 1: Logo | HQ | Property Location -->
+      <div class="footer-top-row">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo-link">
+            <span class="footer-logo-text">ELARA</span>
+            <span class="footer-logo-sub">DEVELOPMENTS</span>
+          </a>
+        </div>
+        <div class="footer-addr-block">
+          <h4 class="footer-addr-title">HEADQUARTER</h4>
+          <p>Main Boulevard Plot #1</p>
+          <p>Block B Faisal Hills, Islamabad</p>
+        </div>
+        <div class="footer-addr-block">
+          <h4 class="footer-addr-title">PROPERTY LOCATION</h4>
+          <p>Main Boulevard Plot #11</p>
+          <p>Block A Faisal Hills, Islamabad</p>
+        </div>
+      </div>
+
+      <!-- Row 2: Phone numbers | Press Kit -->
+      <div class="footer-mid-row">
+        <div class="footer-phones">
+          <p>+92 337 1114448</p>
+          <p>+92 333 0777775</p>
+        </div>
+        <div class="footer-presskit">
+          <a href="#" class="presskit-btn">Press Kit &nbsp;↓</a>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="footer-divider"></div>
+
+      <!-- Nav links row -->
+      <nav class="footer-nav-row">
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#properties">Properties</a>
+        <a href="#media">Blogs</a>
+        <a href="#media">Events</a>
+        <a href="#careers">Career</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Divider -->
+      <div class="footer-divider"></div>
+
+      <!-- Bottom row: copyright | social icons -->
+      <div class="footer-bottom-row">
+        <p class="footer-copy">© 2026 Elara Developments Ltd.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+          <a href="#" aria-label="X / Twitter" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.64 1.267 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.133-1.867 3.133-4.562 0-2.386-1.716-4.054-4.165-4.054-2.837 0-4.5 2.126-4.5 4.326 0 .856.33 1.774.741 2.276a.3.3 0 0 1 .069.283c-.076.308-.244.995-.277 1.134-.044.183-.145.222-.334.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+          <a href="#" aria-label="Snapchat" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206 2c1.95 0 5.077 1.036 5.077 4.782v.365c0 .26.018.524.046.794.148.057.315.09.497.09.34 0 .67-.1.96-.29.132-.087.277-.13.422-.13.29 0 .574.163.574.44 0 .394-.45.77-1.3 1.096-.1.038-.214.073-.33.108.062.202.095.413.095.63 0 1.25-1.003 2.364-2.87 3.134-.1.041-.155.15-.124.254.326 1.09 1.422 1.834 2.682 1.834.12 0 .237-.007.35-.022.126-.016.254-.023.38-.023.8 0 1.534.354 1.534.82 0 .372-.382.67-.972.84-.245.07-.51.123-.79.16-.387.05-.567.2-.667.567-.09.33-.3.516-.568.516-.116 0-.238-.03-.367-.09a3.97 3.97 0 0 0-1.618-.36c-.4 0-.784.07-1.14.207-1.024.392-1.71.544-2.367.544-.657 0-1.343-.152-2.367-.544a3.97 3.97 0 0 0-1.14-.207c-.59 0-1.14.13-1.618.36-.13.06-.25.09-.367.09-.268 0-.478-.186-.568-.516-.1-.367-.28-.517-.667-.567-.28-.037-.545-.09-.79-.16-.59-.17-.972-.468-.972-.84 0-.466.734-.82 1.534-.82.126 0 .254.007.38.023.113.015.23.022.35.022 1.26 0 2.356-.744 2.682-1.834.031-.104-.024-.213-.124-.254-1.867-.77-2.87-1.884-2.87-3.134 0-.217.033-.428.095-.63-.116-.035-.23-.07-.33-.108-.85-.326-1.3-.702-1.3-1.096 0-.277.284-.44.574-.44.145 0 .29.043.422.13.29.19.62.29.96.29.182 0 .35-.033.497-.09.028-.27.046-.534.046-.794V6.782C7.13 3.036 10.256 2 12.206 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/923330777775" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.665 0-3.22-.45-4.553-1.23l-.326-.194-3.373.957.974-3.267-.21-.338A7.962 7.962 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+  </a>
+  <script src="components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

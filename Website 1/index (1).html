@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMIÈRE — Fine Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ========== CURSOR ========== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- ========== LOADER ========== -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">LUMIÈRE</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="nav-logo" onclick="showPage('home')">LUMIÈRE</a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('products')">Collections</a>
+      <a href="#" onclick="showPage('about')">Atelier</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="searchToggle" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn" onclick="showPage('login')" aria-label="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="nav-icon-btn cart-btn" onclick="showPage('cart')" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <!-- Search Bar -->
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" placeholder="Search for rings, necklaces, diamonds…" id="searchInput" />
+      <button onclick="handleSearch()" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== MOBILE MENU ========== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="#" onclick="showPage('home'); closeMobileMenu()">Home</a>
+    <a href="#" onclick="showPage('products'); closeMobileMenu()">Collections</a>
+    <a href="#" onclick="showPage('about'); closeMobileMenu()">Atelier</a>
+    <a href="#" onclick="showPage('contact'); closeMobileMenu()">Contact</a>
+    <a href="#" onclick="showPage('login'); closeMobileMenu()">My Account</a>
+    <a href="#" onclick="showPage('cart'); closeMobileMenu()">Cart (<span id="mobileCartCount">0</span>)</a>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-video-bg">
+      <div class="hero-overlay"></div>
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920&q=80" alt="Hero" class="hero-bg-img" id="heroBg"/>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Collection 2025</p>
+      <h1 class="hero-title">Where Light<br/><em>Meets</em> Perfection</h1>
+      <p class="hero-subtitle">Handcrafted fine jewelry for the extraordinary</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('products')">Explore Collection</button>
+        <button class="btn-ghost" onclick="showPage('customize')">Customize Yours</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+    <!-- Floating stats -->
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-num">18K</span><span class="stat-label">Pure Gold</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">VVS1</span><span class="stat-label">Diamonds</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">500+</span><span class="stat-label">Designs</span></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span>Fine Jewelry</span><span class="marquee-dot">✦</span>
+      <span>18K Gold</span><span class="marquee-dot">✦</span>
+      <span>Diamonds</span><span class="marquee-dot">✦</span>
+      <span>Bespoke Design</span><span class="marquee-dot">✦</span>
+      <span>Sapphires</span><span class="marquee-dot">✦</span>
+      <span>Emeralds</span><span class="marquee-dot">✦</span>
+      <span>Rubies</span><span class="marquee-dot">✦</span>
+      <span>Platinum</span><span class="marquee-dot">✦</span>
+      <span>Fine Jewelry</span><span class="marquee-dot">✦</span>
+      <span>18K Gold</span><span class="marquee-dot">✦</span>
+      <span>Diamonds</span><span class="marquee-dot">✦</span>
+      <span>Bespoke Design</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="categories-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Shop By Category</p>
+      <h2 class="section-title">Our Collections</h2>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card large" onclick="filterAndShow('rings')">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80" alt="Rings"/>
+        <div class="category-overlay">
+          <h3>Rings</h3>
+          <span>142 Pieces</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterAndShow('necklaces')">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Necklaces"/>
+        <div class="category-overlay">
+          <h3>Necklaces</h3>
+          <span>98 Pieces</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterAndShow('earrings')">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Earrings"/>
+        <div class="category-overlay">
+          <h3>Earrings</h3>
+          <span>76 Pieces</span>
+        </div>
+      </div>
+      <div class="category-card" onclick="filterAndShow('bracelets')">
+        <img src="https://images.unsplash.com/photo-1573408301185-9519f94816f5?w=600&q=80" alt="Bracelets"/>
+        <div class="category-overlay">
+          <h3>Bracelets</h3>
+          <span>54 Pieces</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Handpicked For You</p>
+      <h2 class="section-title">Bestsellers</h2>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div class="section-footer">
+      <button class="btn-outline" onclick="showPage('products')">View All Pieces</button>
+    </div>
+  </section>
+
+  <!-- Story Banner -->
+  <section class="story-section">
+    <div class="story-media">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900&q=80" alt="Atelier"/>
+      <div class="story-badge">Est. 1987</div>
+    </div>
+    <div class="story-content">
+      <p class="section-eyebrow">Our Story</p>
+      <h2>Crafted With <em>Passion</em>, Worn With Pride</h2>
+      <p>For over three decades, LUMIÈRE has been synonymous with uncompromising quality and timeless elegance. Each piece is handcrafted by master artisans in our Paris atelier, where tradition meets contemporary design.</p>
+      <p>We source only the finest ethically-mined gemstones and precious metals, ensuring every creation is as beautiful as it is responsible.</p>
+      <button class="btn-primary" onclick="showPage('about')">Discover Our Atelier</button>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Client Stories</p>
+      <h2 class="section-title">Words of Love</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The engagement ring exceeded every expectation. The craftsmanship is extraordinary — people stop us on the street to admire it."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah"/>
+          <div><strong>Sarah M.</strong><span>Paris, France</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card featured-testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"I customized a necklace for my wife's anniversary. LUMIÈRE made the entire experience magical — from design to delivery. Worth every penny."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James"/>
+          <div><strong>James R.</strong><span>London, UK</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The diamond earrings are absolutely stunning. The quality of the stones and the setting is truly exceptional. I'm a customer for life."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Elena"/>
+          <div><strong>Elena K.</strong><span>Milan, Italy</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram / Gallery -->
+  <section class="gallery-section">
+    <div class="section-header">
+      <p class="section-eyebrow">@lumiere_jewelry</p>
+      <h2 class="section-title">As Seen On</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1599459182999-d914a4f9fc49?w=400&q=80" alt="g1"/><div class="gallery-hover"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400&q=80" alt="g2"/><div class="gallery-hover"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div></div>
+      <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=400&q=80" alt="g3"/><div class="gallery-hover"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=400&q=80" alt="g4"/><div class="gallery-hover"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=400&q=80" alt="g5"/><div class="gallery-hover"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <p class="section-eyebrow">Stay In Touch</p>
+      <h2>Join The <em>LUMIÈRE</em> Circle</h2>
+      <p>Receive exclusive offers, new arrivals and invitations to private events.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Your email address" required/>
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">LUMIÈRE</div>
+        <p>Fine jewelry crafted with passion since 1987. Every piece tells a story.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Pinterest">PT</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Collections</h4>
+        <a href="#" onclick="filterAndShow('rings')">Rings</a>
+        <a href="#" onclick="filterAndShow('necklaces')">Necklaces</a>
+        <a href="#" onclick="filterAndShow('earrings')">Earrings</a>
+        <a href="#" onclick="filterAndShow('bracelets')">Bracelets</a>
+        <a href="#" onclick="showPage('customize')">Custom Design</a>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <a href="#">Ring Sizing</a>
+        <a href="#">Engraving</a>
+        <a href="#">Jewelry Care</a>
+        <a href="#">Certificate</a>
+        <a href="#">Gift Wrapping</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUMIÈRE Fine Jewelry. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: PRODUCTS ==================== -->
+<div class="page" id="page-products">
+  <div class="page-hero-sm">
+    <img src="https://images.unsplash.com/photo-1573408301185-9519f94816f5?w=1920&q=80" alt="Collections"/>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="section-eyebrow">Discover</p>
+      <h1>Our Collections</h1>
+    </div>
+  </div>
+
+  <div class="products-page-inner">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button onclick="clearFilters()" class="clear-filters">Clear All</button>
+      </div>
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" value="rings" onchange="applyFilters()"/> Rings (142)</label>
+        <label><input type="checkbox" value="necklaces" onchange="applyFilters()"/> Necklaces (98)</label>
+        <label><input type="checkbox" value="earrings" onchange="applyFilters()"/> Earrings (76)</label>
+        <label><input type="checkbox" value="bracelets" onchange="applyFilters()"/> Bracelets (54)</label>
+      </div>
+      <div class="filter-group">
+        <h4>Metal</h4>
+        <label><input type="checkbox" value="yellow-gold" onchange="applyFilters()"/> Yellow Gold</label>
+        <label><input type="checkbox" value="white-gold" onchange="applyFilters()"/> White Gold</label>
+        <label><input type="checkbox" value="rose-gold" onchange="applyFilters()"/> Rose Gold</label>
+        <label><input type="checkbox" value="platinum" onchange="applyFilters()"/> Platinum</label>
+      </div>
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <input type="range" min="500" max="50000" value="50000" id="priceRange" oninput="updatePriceDisplay(this.value)"/>
+          <div class="price-labels">
+            <span>$500</span>
+            <span id="priceDisplay">$50,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Stone</h4>
+        <label><input type="checkbox" value="diamond" onchange="applyFilters()"/> Diamond</label>
+        <label><input type="checkbox" value="sapphire" onchange="applyFilters()"/> Sapphire</label>
+        <label><input type="checkbox" value="emerald" onchange="applyFilters()"/> Emerald</label>
+        <label><input type="checkbox" value="ruby" onchange="applyFilters()"/> Ruby</label>
+      </div>
+    </aside>
+
+    <!-- Products Area -->
+    <div class="products-area">
+      <div class="products-toolbar">
+        <p class="products-count" id="productsCount">Showing 12 pieces</p>
+        <div class="products-sort">
+          <select onchange="sortProducts(this.value)">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PRODUCT DETAIL ==================== -->
+<div class="page" id="page-detail">
+  <div class="detail-inner">
+    <div class="breadcrumb">
+      <a href="#" onclick="showPage('home')">Home</a> /
+      <a href="#" onclick="showPage('products')">Collections</a> /
+      <span id="detailBreadcrumb">Product</span>
+    </div>
+    <div class="detail-grid">
+      <!-- Gallery -->
+      <div class="detail-gallery">
+        <div class="gallery-main">
+          <img src="" alt="Product" id="mainProductImg"/>
+          <div class="zoom-hint">Hover to zoom</div>
+          <div class="zoom-lens" id="zoomLens"></div>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+      <!-- Info -->
+      <div class="detail-info">
+        <div class="detail-badge" id="detailBadge">Bestseller</div>
+        <h1 id="detailName">Ring Name</h1>
+        <div class="detail-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-text">4.9 (128 reviews)</span>
+        </div>
+        <div class="detail-price" id="detailPrice">$2,490</div>
+        <p class="detail-desc" id="detailDesc">Description goes here.</p>
+
+        <div class="detail-options">
+          <div class="option-group">
+            <label>Metal</label>
+            <div class="option-swatches" id="metalSwatches"></div>
+          </div>
+          <div class="option-group">
+            <label>Stone</label>
+            <div class="option-swatches" id="stoneSwatches"></div>
+          </div>
+          <div class="option-group">
+            <label>Ring Size</label>
+            <div class="size-options" id="sizeOptions"></div>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <div class="qty-selector">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qtyDisplay">1</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+          <button class="btn-primary btn-wide" onclick="addCurrentToCart()">Add to Cart</button>
+        </div>
+        <button class="btn-customize" onclick="showPage('customize')">✦ Customize This Design</button>
+
+        <div class="detail-meta">
+          <div class="meta-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Certified Authentic</span>
+          </div>
+          <div class="meta-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Free Worldwide Shipping</span>
+          </div>
+          <div class="meta-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>30-Day Returns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: CUSTOMIZE ==================== -->
+<div class="page" id="page-customize">
+  <div class="customize-hero">
+    <h1>Design Your <em>Dream</em> Piece</h1>
+    <p>Craft something uniquely yours — choose your metal, stone, and add a personal touch</p>
+  </div>
+  <div class="customize-inner">
+    <!-- Preview -->
+    <div class="customize-preview">
+      <div class="preview-box">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80" alt="Preview" id="customPreviewImg" class="preview-ring"/>
+        <div class="preview-glow" id="previewGlow"></div>
+      </div>
+      <div class="customize-price-box">
+        <p>Your Configuration</p>
+        <div class="config-summary" id="configSummary">
+          <div class="config-row"><span>Base Price</span><span>$1,200</span></div>
+          <div class="config-row" id="metalRow"><span>Metal (Yellow Gold)</span><span>+$0</span></div>
+          <div class="config-row" id="stoneRow"><span>Stone (Diamond)</span><span>+$800</span></div>
+          <div class="config-row" id="engravingRow" style="display:none"><span>Engraving</span><span>+$50</span></div>
+          <div class="config-total"><span>Total</span><span id="customTotal">$2,000</span></div>
+        </div>
+        <button class="btn-primary btn-wide" onclick="addCustomToCart()">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div class="customize-options">
+      <div class="customize-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Choose Your Metal</h3>
+          <div class="customize-swatches">
+            <button class="cswatch active" data-metal="yellow-gold" data-price="0" style="background: linear-gradient(135deg,#d4a017,#f5c842)" onclick="selectMetal(this)"><span>Yellow Gold</span></button>
+            <button class="cswatch" data-metal="white-gold" data-price="200" style="background: linear-gradient(135deg,#c0c0c0,#e8e8e8)" onclick="selectMetal(this)"><span>White Gold</span></button>
+            <button class="cswatch" data-metal="rose-gold" data-price="150" style="background: linear-gradient(135deg,#b76e79,#e8a5a5)" onclick="selectMetal(this)"><span>Rose Gold</span></button>
+            <button class="cswatch" data-metal="platinum" data-price="500" style="background: linear-gradient(135deg,#8a8a8a,#d4d4d4)" onclick="selectMetal(this)"><span>Platinum</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="customize-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Select Your Stone</h3>
+          <div class="customize-swatches stones">
+            <button class="cswatch stone-swatch active" data-stone="diamond" data-price="800" onclick="selectStone(this)"><div class="stone-preview" style="background:linear-gradient(135deg,#e0f0ff,#fff)"></div><span>Diamond</span><small>+$800</small></button>
+            <button class="cswatch stone-swatch" data-stone="sapphire" data-price="600" onclick="selectStone(this)"><div class="stone-preview" style="background:linear-gradient(135deg,#1a3a8f,#4a7fd4)"></div><span>Sapphire</span><small>+$600</small></button>
+            <button class="cswatch stone-swatch" data-stone="emerald" data-price="700" onclick="selectStone(this)"><div class="stone-preview" style="background:linear-gradient(135deg,#0a5c2a,#2ea05c)"></div><span>Emerald</span><small>+$700</small></button>
+            <button class="cswatch stone-swatch" data-stone="ruby" data-price="750" onclick="selectStone(this)"><div class="stone-preview" style="background:linear-gradient(135deg,#8b0000,#d42020)"></div><span>Ruby</span><small>+$750</small></button>
+            <button class="cswatch stone-swatch" data-stone="amethyst" data-price="400" onclick="selectStone(this)"><div class="stone-preview" style="background:linear-gradient(135deg,#4a0080,#9b30d0)"></div><span>Amethyst</span><small>+$400</small></button>
+            <button class="cswatch stone-swatch" data-stone="pearl" data-price="350" onclick="selectStone(this)"><div class="stone-preview" style="background:linear-gradient(135deg,#f0e6d3,#fff5ee)"></div><span>Pearl</span><small>+$350</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="customize-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Ring Size</h3>
+          <div class="size-grid">
+            <button class="size-btn" onclick="selectSize(this)">5</button>
+            <button class="size-btn" onclick="selectSize(this)">5.5</button>
+            <button class="size-btn active" onclick="selectSize(this)">6</button>
+            <button class="size-btn" onclick="selectSize(this)">6.5</button>
+            <button class="size-btn" onclick="selectSize(this)">7</button>
+            <button class="size-btn" onclick="selectSize(this)">7.5</button>
+            <button class="size-btn" onclick="selectSize(this)">8</button>
+            <button class="size-btn" onclick="selectSize(this)">8.5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="customize-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Engraving <span class="optional-tag">Optional</span></h3>
+          <div class="engraving-input">
+            <input type="text" placeholder="Your personal message (max 20 chars)" maxlength="20" id="engravingText" oninput="updateEngraving(this.value)"/>
+            <span class="engraving-hint">+$50 for engraving service</span>
+          </div>
+          <div class="font-select">
+            <button class="font-btn active" onclick="selectFont(this,'classic')" style="font-family:'Cormorant Garamond',serif">Classic Serif</button>
+            <button class="font-btn" onclick="selectFont(this,'modern')" style="font-family:'Raleway',sans-serif">Modern Sans</button>
+            <button class="font-btn" onclick="selectFont(this,'script')" style="font-family:cursive">Script</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: CART ==================== -->
+<div class="page" id="page-cart">
+  <div class="cart-inner">
+    <h1 class="page-title">Your Cart</h1>
+    <div class="cart-layout">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+          <div class="summary-row"><span>Shipping</span><span class="free-tag">Free</span></div>
+          <div class="summary-row"><span>Insurance</span><span>Included</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="cartTotal">$0</span></div>
+        </div>
+        <button class="btn-primary btn-wide" onclick="showPage('checkout')">Proceed to Checkout</button>
+        <button class="btn-ghost btn-wide" onclick="showPage('products')">Continue Shopping</button>
+        <div class="security-badges">
+          <span>🔒 Secure Checkout</span>
+          <span>✓ SSL Encrypted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: CHECKOUT ==================== -->
+<div class="page" id="page-checkout">
+  <div class="checkout-inner">
+    <h1 class="page-title">Checkout</h1>
+    <div class="checkout-layout">
+      <div class="checkout-form-section">
+        <div class="checkout-steps-indicator">
+          <div class="checkout-step active"><span>1</span>Contact</div>
+          <div class="checkout-step-line"></div>
+          <div class="checkout-step"><span>2</span>Shipping</div>
+          <div class="checkout-step-line"></div>
+          <div class="checkout-step"><span>3</span>Payment</div>
+        </div>
+
+        <form onsubmit="handleCheckout(event)">
+          <div class="form-section">
+            <h3>Contact Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Sophie" required/>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Laurent" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="sophie@example.com" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="+1 (555) 000-0000"/>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Shipping Address</h3>
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" placeholder="123 Rue de la Paix" required/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" placeholder="Paris" required/>
+              </div>
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" placeholder="75001" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select>
+                <option>France</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Germany</option>
+                <option>Italy</option>
+                <option>UAE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Payment Details</h3>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" placeholder="4242 4242 4242 4242" maxlength="19"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry</label>
+                <input type="text" placeholder="MM/YY"/>
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" placeholder="123" maxlength="4"/>
+              </div>
+            </div>
+            <div class="payment-icons">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" height="24"/>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/800px-Mastercard-logo.svg.png" alt="Mastercard" height="24"/>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-wide btn-lg">Place Order — <span id="checkoutTotal">$0</span></button>
+        </form>
+      </div>
+
+      <div class="checkout-order-summary">
+        <h3>Order Summary</h3>
+        <div id="checkoutItems"></div>
+        <div class="checkout-totals">
+          <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">$0</span></div>
+          <div class="summary-row"><span>Shipping</span><span class="free-tag">Free</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="checkoutTotalDisplay">$0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: LOGIN ==================== -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&q=80" alt="Auth"/>
+      <div class="auth-visual-overlay">
+        <div class="auth-logo">LUMIÈRE</div>
+        <p>Your journey to extraordinary jewelry begins here</p>
+      </div>
+    </div>
+    <div class="auth-form-panel">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuth('signup')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to your LUMIÈRE account</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" required/>
+        </div>
+        <div class="auth-meta">
+          <label class="checkbox-label"><input type="checkbox"/> Remember me</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-primary btn-wide">Sign In</button>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="social-auth">
+          <button type="button" class="social-btn">G Google</button>
+          <button type="button" class="social-btn">f Facebook</button>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form class="auth-form hidden" id="signupForm" onsubmit="handleSignup(event)">
+        <h2>Join LUMIÈRE</h2>
+        <p class="auth-subtitle">Create your account and discover fine jewelry</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Sophie" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Laurent" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Min. 8 characters" required/>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" required/>
+            I agree to the <a href="#">Terms & Privacy Policy</a>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary btn-wide">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: ABOUT ==================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b5fcf?w=1920&q=80" alt="Atelier"/>
+    <div class="about-hero-overlay">
+      <p class="section-eyebrow">Our Atelier</p>
+      <h1>The Art of <em>Fine Jewelry</em></h1>
+    </div>
+  </div>
+  <div class="about-inner">
+    <div class="about-intro">
+      <div class="about-intro-text">
+        <p class="section-eyebrow">Since 1987</p>
+        <h2>A Legacy of <em>Excellence</em></h2>
+        <p>Founded in Paris by master jeweler Henri Lumière, our atelier has spent over three decades perfecting the art of fine jewelry making. Every piece that bears our name is a testament to the skill, passion, and artistry of our craftspeople.</p>
+        <p>We believe jewelry is more than an accessory — it is an heirloom, a memory, a promise. That is why we pour our entire souls into every detail, from the initial sketch to the final polish.</p>
+      </div>
+      <div class="about-intro-img">
+        <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=600&q=80" alt="Craft"/>
+      </div>
+    </div>
+
+    <div class="values-section">
+      <div class="section-header">
+        <p class="section-eyebrow">What We Stand For</p>
+        <h2 class="section-title">Our Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">✦</div>
+          <h3>Craftsmanship</h3>
+          <p>Each piece is handcrafted by master artisans with decades of experience, ensuring perfection in every detail.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">◆</div>
+          <h3>Authenticity</h3>
+          <p>We source only ethically-mined gemstones and certified precious metals, with full documentation for every stone.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">❋</div>
+          <h3>Innovation</h3>
+          <p>While honoring tradition, we embrace modern design and technology to create jewelry for the contemporary world.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">♾</div>
+          <h3>Legacy</h3>
+          <p>We create pieces meant to be passed down through generations — jewelry that carries stories and memories.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-section">
+      <div class="section-header">
+        <p class="section-eyebrow">The Artisans</p>
+        <h2 class="section-title">Meet Our Masters</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Henri"/>
+          <h3>Henri Lumière</h3>
+          <p>Founder & Master Jeweler</p>
+          <span>38 years of expertise</span>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Celeste"/>
+          <h3>Céleste Martin</h3>
+          <p>Head Designer</p>
+          <span>15 years of expertise</span>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Marc"/>
+          <h3>Marc Dubois</h3>
+          <p>Diamond Specialist</p>
+          <span>22 years of expertise</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: CONTACT ==================== -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <h1>Get In <em>Touch</em></h1>
+    <p>Our team is delighted to assist you Monday — Saturday, 9am to 8pm</p>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="contact-info-card">
+        <div class="contact-icon">📍</div>
+        <h3>Atelier</h3>
+        <p>24 Place Vendôme<br/>75001 Paris, France</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon">✉</div>
+        <h3>Email Us</h3>
+        <p>hello@lumiere.com<br/>press@lumiere.com</p>
+      </div>
+      <div class="contact-info-card">
+        <div class="contact-icon">☎</div>
+        <h3>Call Us</h3>
+        <p>+33 1 42 00 00 00<br/>Mon–Sat, 9am–8pm</p>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleContact(event)">
+      <h2>Send Us a Message</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Sophie Laurent" required/>
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="sophie@example.com" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>General Inquiry</option>
+          <option>Custom Order</option>
+          <option>Order Status</option>
+          <option>Returns & Exchange</option>
+          <option>Press & Media</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell us how we can help…" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

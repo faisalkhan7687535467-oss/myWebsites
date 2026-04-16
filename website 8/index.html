@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Transform Your Digital Presence</title>
+    <meta name="description" content="Modern tech solutions for digital transformation">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            purple: '#6B46C1',
+                            blue: '#3B82F6',
+                        },
+                        secondary: '#10B981',
+                        warning: '#F59E0B',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #6B46C1, #3B82F6);
+            border-radius: 5px;
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #6B46C1, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, #6B46C1, #3B82F6);
+        }
+        
+        /* Particle Canvas */
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .dark #loader {
+            background: #111827;
+        }
+        
+        /* Custom Animations */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(107, 70, 193, 0.2);
+        }
+        
+        /* Pricing Toggle */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #6B46C1;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #6B46C1;
+        }
+        
+        /* Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6B46C1, #3B82F6);
+            z-index: 100;
+            transition: width 0.1s;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        /* Logo Scroll Animation */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .logo-scroll {
+            animation: scroll 30s linear infinite;
+        }
+        
+        /* Step Connector */
+        .step-connector::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #6B46C1, #3B82F6);
+            transform: translateY(-50%);
+        }
+        
+        @media (max-width: 768px) {
+            .step-connector::before {
+                display: none;
+            }
+        }
+        
+        /* Accordion Animation */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.active {
+            max-height: 500px;
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 50;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-900 transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Progress Bar -->
+    <div id="progress-bar" style="width: 0%"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-primary-purple border-t-transparent rounded-full animate-spin mb-4"></div>
+            <div class="text-2xl font-bold gradient-text">Coding Magic</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center mr-3 shadow-lg">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl gradient-text">Coding Magic</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue transition-colors font-medium">Home</a>
+                    <a href="#features" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue transition-colors font-medium">Features</a>
+                    <a href="#pricing" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue transition-colors font-medium">Pricing</a>
+                    <a href="#about" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue transition-colors font-medium">About</a>
+                    <a href="#contact" class="nav-link text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue transition-colors font-medium">Contact</a>
+                </div>
+
+                <!-- CTA & Dark Mode -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-moon text-gray-600 dark:text-yellow-400 text-lg"></i>
+                    </button>
+                    <button class="gradient-bg text-white px-6 py-2.5 rounded-full font-medium hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-700 dark:text-gray-200 hover:text-primary-purple">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border-t border-gray-200 dark:border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue font-medium">Home</a>
+                <a href="#features" class="block px-3 py-2 text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue font-medium">Features</a>
+                <a href="#pricing" class="block px-3 py-2 text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue font-medium">Pricing</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue font-medium">About</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 dark:text-gray-200 hover:text-primary-purple dark:hover:text-primary-blue font-medium">Contact</a>
+                <button class="w-full mt-4 gradient-bg text-white px-6 py-3 rounded-full font-medium">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <canvas id="particles-canvas"></canvas>
+        
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-purple-100/50 to-blue-100/50 dark:from-purple-900/20 dark:to-blue-900/20 -z-10"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-purple/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 -left-20 w-72 h-72 bg-primary-blue/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8 hero-content">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full glass dark:glass-dark text-sm font-medium text-primary-purple dark:text-primary-blue mb-4">
+                        <span class="flex h-2 w-2 rounded-full bg-primary-purple mr-2 animate-pulse"></span>
+                        New: AI-Powered Analytics
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight">
+                        Transform Your <br>
+                        <span class="gradient-text" id="animatedText">Digital Presence</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed">
+                        Elevate your business with cutting-edge technology solutions. We help you build, scale, and optimize your digital infrastructure for maximum impact.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="gradient-bg text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 group">
+                            Start Free Trial
+                            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button class="px-8 py-4 rounded-full font-semibold text-lg border-2 border-gray-300 dark:border-gray-600 hover:border-primary-purple dark:hover:border-primary-blue hover:text-primary-purple dark:hover:text-primary-blue transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fas fa-play-circle text-xl"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-800" alt="User">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-800" alt="User">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-800" alt="User">
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-semibold text-gray-900 dark:text-white">2,000+</div>
+                            <div class="text-gray-500 dark:text-gray-400">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - 3D Illustration -->
+                <div class="relative lg:h-[600px] flex items-center justify-center hero-image">
+                    <div class="relative w-full max-w-lg animate-float">
+                        <!-- Main Dashboard Card -->
+                        <div class="glass dark:glass-dark rounded-3xl p-6 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-chart-line text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold dark:text-white">Analytics Dashboard</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-400">Real-time data</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-1">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart Visualization -->
+                            <div class="space-y-4">
+                                <div class="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-2">
+                                    <span>Revenue Growth</span>
+                                    <span class="text-green-500 font-semibold">+24.5%</span>
+                                </div>
+                                <div class="h-32 flex items-end gap-2">
+                                    <div class="flex-1 bg-gradient-to-t from-primary-purple to-primary-blue rounded-t-lg opacity-80" style="height: 60%"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-primary-purple to-primary-blue rounded-t-lg opacity-80" style="height: 80%"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-primary-purple to-primary-blue rounded-t-lg opacity-80" style="height: 45%"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-primary-purple to-primary-blue rounded-t-lg opacity-80" style="height: 90%"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-primary-purple to-primary-blue rounded-t-lg opacity-80" style="height: 70%"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-primary-purple to-primary-blue rounded-t-lg opacity-100" style="height: 100%"></div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 pt-4">
+                                    <div class="text-center p-3 bg-white/50 dark:bg-gray-800/50 rounded-xl">
+                                        <div class="text-2xl font-bold gradient-text">98%</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">Uptime</div>
+                                    </div>
+                                    <div class="text-center p-3 bg-white/50 dark:bg-gray-800/50 rounded-xl">
+                                        <div class="text-2xl font-bold gradient-text">2.5s</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">Load Time</div>
+                                    </div>
+                                    <div class="text-center p-3 bg-white/50 dark:bg-gray-800/50 rounded-xl">
+                                        <div class="text-2xl font-bold gradient-text">50k</div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">Users</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-8 -right-8 glass dark:glass-dark rounded-2xl p-4 shadow-xl animate-float-delayed">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold dark:text-white">Task Completed</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">2 minutes ago</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-6 -left-6 glass dark:glass-dark rounded-2xl p-4 shadow-xl animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-primary-purple"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold dark:text-white">New Team Member</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">Sarah joined</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-800/50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <p class="text-center text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider text-sm">Trusted by industry leaders</p>
+        </div>
+        
+        <div class="relative">
+            <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-gray-50 dark:from-gray-800/50 to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-gray-50 dark:from-gray-800/50 to-transparent z-10"></div>
+            
+            <div class="flex logo-scroll">
+                <div class="flex items-center gap-16 px-8">
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <path d="M20 5h-4v20h4V5zm8 0h-4v20h4V5zm8 0h-4v20h4V5z"/>
+                        <text x="40" y="22" font-family="Arial" font-size="18" font-weight="bold">TECHCORP</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <circle cx="15" cy="15" r="10"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">INNOVATE</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <rect x="5" y="5" width="20" height="20" rx="5"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">SQUARE</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <polygon points="15,5 25,25 5,25"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">PYRAMID</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <path d="M5 15 Q15 5 25 15 T45 15" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <text x="55" y="22" font-family="Arial" font-size="18" font-weight="bold">WAVELINE</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <rect x="5" y="10" width="20" height="10" rx="5"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">BLOCK</text>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-16 px-8">
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <path d="M20 5h-4v20h4V5zm8 0h-4v20h4V5zm8 0h-4v20h4V5z"/>
+                        <text x="40" y="22" font-family="Arial" font-size="18" font-weight="bold">TECHCORP</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <circle cx="15" cy="15" r="10"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">INNOVATE</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <rect x="5" y="5" width="20" height="20" rx="5"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">SQUARE</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <polygon points="15,5 25,25 5,25"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">PYRAMID</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <path d="M5 15 Q15 5 25 15 T45 15" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <text x="55" y="22" font-family="Arial" font-size="18" font-weight="bold">WAVELINE</text>
+                    </svg>
+                    <svg class="h-8 w-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" viewBox="0 0 120 30" fill="currentColor">
+                        <rect x="5" y="10" width="20" height="10" rx="5"/>
+                        <text x="35" y="22" font-family="Arial" font-size="18" font-weight="bold">BLOCK</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Powerful <span class="gradient-text">Features</span></h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Everything you need to scale your business, all in one platform.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover border border-gray-100 dark:border-gray-700">
+                    <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Lightning Fast</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Optimized performance ensuring your applications run at peak speed with 99.9% uptime guarantee.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover border border-gray-100 dark:border-gray-700">
+                    <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Enterprise Security</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Bank-grade encryption and advanced threat protection to keep your data safe and secure.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover border border-gray-100 dark:border-gray-700">
+                    <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">AI-Powered</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Leverage machine learning algorithms to automate workflows and gain predictive insights.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover border border-gray-100 dark:border-gray-700">
+                    <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Real-time Sync</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Keep your team aligned with instant data synchronization across all devices and platforms.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover border border-gray-100 dark:border-gray-700">
+                    <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Advanced Analytics</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Comprehensive dashboards and reports to track KPIs and make data-driven decisions.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover border border-gray-100 dark:border-gray-700">
+                    <div class="w-14 h-14 gradient-bg rounded-2xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Easy Integration</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Connect with 100+ popular tools and services through our robust API and native integrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-24 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="50000">0</div>
+                    <div class="text-white/80 flex items-center justify-center gap-2">
+                        <i class="fas fa-users"></i>
+                        <span>Active Users</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="1200">0</div>
+                    <div class="text-white/80 flex items-center justify-center gap-2">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Projects</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="85">0</div>
+                    <div class="text-white/80 flex items-center justify-center gap-2">
+                        <i class="fas fa-globe"></i>
+                        <span>Countries</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="24">0</div>
+                    <div class="text-white/80 flex items-center justify-center gap-2">
+                        <i class="fas fa-award"></i>
+                        <span>Awards Won</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="about" class="py-24 bg-gray-50 dark:bg-gray-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 dark:text-white">How It <span class="gradient-text">Works</span></h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Get started in three simple steps</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="relative text-center step-item">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6 shadow-lg relative z-10">
+                        1
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-primary-purple text-2xl">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white">Create Account</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Sign up in seconds with your email or social accounts. No credit card required.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center step-item md:mt-12">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6 shadow-lg relative z-10">
+                        2
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-primary-blue text-2xl">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white">Configure Setup</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Customize your dashboard and integrate your favorite tools with one-click setup.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center step-item">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6 shadow-lg relative z-10">
+                        3
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-100 dark:border-gray-700">
+                        <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-secondary text-2xl">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white">Launch & Scale</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Deploy your solution and watch your business grow with our powerful analytics.</p>
+                    </div>
+                </div>
+
+                <!-- Connecting Lines (Desktop) -->
+                <div class="hidden md:block absolute top-10 left-1/3 right-1/3 h-0.5 bg-gradient-to-r from-primary-purple to-primary-blue"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 dark:text-white">What Our <span class="gradient-text">Clients Say</span></h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Trusted by thousands of happy customers worldwide</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden" id="testimonialSlider">
+                    <div class="flex transition-transform duration-500" id="testimonialTrack">
+                        <!-- Testimonial 1 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100 dark:border-gray-700 text-center">
+                                <div class="flex justify-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop" alt="Client" class="w-20 h-20 rounded-full object-cover border-4 border-primary-purple/20">
+                                </div>
+                                <div class="flex justify-center gap-1 mb-6 text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xl text-gray-600 dark:text-gray-300 mb-6 italic">"Nexus transformed our digital infrastructure completely. The ROI we've seen in just 6 months is incredible. Highly recommended for any growing business."</p>
+                                <div>
+                                    <div class="font-bold text-lg dark:text-white">Michael Chen</div>
+                                    <div class="text-gray-500 dark:text-gray-400">CTO, TechStart Inc.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100 dark:border-gray-700 text-center">
+                                <div class="flex justify-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop" alt="Client" class="w-20 h-20 rounded-full object-cover border-4 border-primary-purple/20">
+                                </div>
+                                <div class="flex justify-center gap-1 mb-6 text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xl text-gray-600 dark:text-gray-300 mb-6 italic">"The best platform we've ever used. Intuitive interface, powerful features, and outstanding support. It's been a game-changer for our team productivity."</p>
+                                <div>
+                                    <div class="font-bold text-lg dark:text-white">Sarah Johnson</div>
+                                    <div class="text-gray-500 dark:text-gray-400">Product Manager, InnovateCo</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100 dark:border-gray-700 text-center">
+                                <div class="flex justify-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="Client" class="w-20 h-20 rounded-full object-cover border-4 border-primary-purple/20">
+                                </div>
+                                <div class="flex justify-center gap-1 mb-6 text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xl text-gray-600 dark:text-gray-300 mb-6 italic">"From onboarding to daily operations, everything is seamless. The automation features alone have saved us 20+ hours per week. Absolutely love it!"</p>
+                                <div>
+                                    <div class="font-bold text-lg dark:text-white">David Park</div>
+                                    <div class="text-gray-500 dark:text-gray-400">CEO, GrowthLabs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-center items-center gap-4 mt-8">
+                    <button id="prevTestimonial" class="w-12 h-12 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary-purple transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="flex gap-2" id="testimonialDots">
+                        <button class="w-3 h-3 rounded-full bg-primary-purple transition-all"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-600 transition-all"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-600 transition-all"></button>
+                    </div>
+                    <button id="nextTestimonial" class="w-12 h-12 rounded-full bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary-purple transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-gray-50 dark:bg-gray-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 dark:text-white">Simple, Transparent <span class="gradient-text">Pricing</span></h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">Choose the plan that fits your needs</p>
+                
+                <!-- Toggle -->
+                <div class="flex items-center justify-center gap-4">
+                    <span class="text-gray-600 dark:text-gray-300 font-medium" id="monthlyLabel">Monthly</span>
+                    <div class="relative inline-block w-14 h-8 align-middle select-none">
+                        <input type="checkbox" id="pricingToggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-300 top-1 left-1">
+                        <label for="pricingToggle" class="toggle-label block overflow-hidden h-8 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300"></label>
+                    </div>
+                    <span class="text-gray-600 dark:text-gray-300 font-medium" id="yearlyLabel">Yearly <span class="text-sm text-secondary font-semibold">-20%</span></span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic -->
+                <div class="pricing-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold dark:text-white mb-2">Basic</h3>
+                        <p class="text-gray-500 dark:text-gray-400">For individuals and small teams</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold dark:text-white price-amount" data-monthly="29" data-yearly="23">$29</span>
+                        <span class="text-gray-500 dark:text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Up to 5 team members</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>10GB storage</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Basic analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Email support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full border-2 border-primary-purple text-primary-purple font-semibold hover:bg-primary-purple hover:text-white transition-all duration-300">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Pro (Popular) -->
+                <div class="pricing-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-2xl border-2 border-primary-purple relative transform md:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="gradient-bg text-white px-4 py-1 rounded-full text-sm font-semibold">Most Popular</span>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold dark:text-white mb-2">Pro</h3>
+                        <p class="text-gray-500 dark:text-gray-400">For growing businesses</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold gradient-text price-amount" data-monthly="79" data-yearly="63">$79</span>
+                        <span class="text-gray-500 dark:text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Up to 25 team members</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>100GB storage</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Custom integrations</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full gradient-bg text-white font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-2xl transition-all duration-300">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold dark:text-white mb-2">Enterprise</h3>
+                        <p class="text-gray-500 dark:text-gray-400">For large organizations</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold dark:text-white price-amount" data-monthly="199" data-yearly="159">$199</span>
+                        <span class="text-gray-500 dark:text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Unlimited team members</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Unlimited storage</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Custom analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>24/7 dedicated support</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>SLA guarantee</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-full border-2 border-primary-purple text-primary-purple font-semibold hover:bg-primary-purple hover:text-white transition-all duration-300">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 dark:text-white">Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Everything you need to know</p>
+            </div>
+
+            <div class="space-y-4" id="faqContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-lg dark:text-white">How does the 14-day free trial work?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-600 dark:text-gray-300">Start your free trial today with full access to all features. No credit card required. After 14 days, choose a plan that works for you or continue with our free tier.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-lg dark:text-white">Can I change my plan later?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-600 dark:text-gray-300">Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any differences.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-lg dark:text-white">Is my data secure?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-600 dark:text-gray-300">Security is our top priority. We use bank-level 256-bit encryption, regular security audits, and comply with GDPR, SOC 2, and HIPAA standards.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-lg dark:text-white">Do you offer refunds?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-600 dark:text-gray-300">Yes, we offer a 30-day money-back guarantee. If you're not satisfied, contact our support team for a full refund, no questions asked.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-lg dark:text-white">What integrations do you support?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-600 dark:text-gray-300">We integrate with 100+ popular tools including Slack, Salesforce, HubSpot, Zapier, Google Workspace, Microsoft 365, and many more.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-lg dark:text-white">How do I get support?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-600 dark:text-gray-300">We offer 24/7 support via live chat, email, and phone. Pro and Enterprise plans get priority support with dedicated account managers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-24 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Ready to Get Started?</h2>
+            <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">Join thousands of companies already using Nexus to transform their digital presence. Start your free trial today.</p>
+            
+            <form id="subscribeForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-4">
+                <input type="email" placeholder="Enter your email" required class="flex-1 px-6 py-4 rounded-full text-gray-800 focus:outline-none focus:ring-4 focus:ring-white/30 transition-shadow">
+                <button type="submit" class="px-8 py-4 bg-gray-900 text-white rounded-full font-semibold hover:bg-gray-800 hover:scale-105 transition-all duration-300 shadow-xl">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-white/70 text-sm">No spam, unsubscribe at any time. Read our <a href="#" class="underline hover:text-white">Privacy Policy</a>.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <!-- Company -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Product -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Integrations</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Security</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-bolt text-white text-sm"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl">NEXUS</span>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-purple transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-blue transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
+                <p class="text-gray-500 text-sm">© 2024 Nexus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top w-12 h-12 gradient-bg rounded-full text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button id="chatToggle" class="w-14 h-14 gradient-bg rounded-full text-white shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+            <i class="fas fa-comment-dots text-xl"></i>
+        </button>
+        <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div class="gradient-bg p-4 text-white">
+                <h4 class="font-semibold">Chat with us</h4>
+                <p class="text-sm text-white/80">We typically reply in minutes</p>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto bg-gray-50 dark:bg-gray-900" id="chatMessages">
+                <div class="flex gap-2 mb-4">
+                    <div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-white text-xs">N</div>
+                    <div class="bg-white dark:bg-gray-800 p-3 rounded-2xl rounded-tl-none text-sm dark:text-gray-200 shadow-sm">
+                        Hi there! How can we help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+                <div class="flex gap-2">
+                    <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:border-primary-purple text-sm">
+                    <button class="w-10 h-10 gradient-bg rounded-full text-white flex items-center justify-center hover:opacity-90">
+                        <i class="fas fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast flex items-center gap-3">
+        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+        <div>
+            <div class="font-semibold text-gray-900 dark:text-white">Success!</div>
+            <div class="text-sm text-gray-600 dark:text-gray-300" id="toastMessage">Operation completed successfully.</div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-2xl border-t border-gray-200 dark:border-gray-700 p-4 z-50 transform translate-y-full transition-transform duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-600 dark:text-gray-300 text-sm">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+            <div class="flex gap-3">
+                <button onclick="hideCookieConsent()" class="px-4 py-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white text-sm font-medium">Learn More</button>
+                <button onclick="hideCookieConsent()" class="px-6 py-2 gradient-bg text-white rounded-full text-sm font-medium hover:shadow-lg transition-shadow">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 1000);
+            
+            // Show cookie consent after delay
+            setTimeout(() => {
+                document.getElementById('cookieConsent').classList.remove('translate-y-full');
+            }, 2000);
+        });
+
+        function hideCookieConsent() {
+            document.getElementById('cookieConsent').classList.add('translate-y-full');
+        }
+
+        // GSAP ScrollTrigger Registration
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'dark:bg-gray-900/90', 'backdrop-blur-lg', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-white/90', 'dark:bg-gray-900/90', 'backdrop-blur-lg', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+            
+            // Progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + "%";
+            
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('darkMode', html.classList.contains('dark'));
+        });
+
+        // Particle Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = `rgba(107, 70, 193, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Hero Animations
+        gsap.from(".hero-content > *", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        gsap.from(".hero-image", {
+            x: 50,
+            opacity: 0,
+            duration: 1.2,
+            delay: 0.5,
+            ease: "power3.out"
+        });
+
+        // Text animation
+        const words = ["Digital Presence", "Business Growth", "Online Success", "Future Vision"];
+        let wordIndex = 0;
+        const animatedText = document.getElementById('animatedText');
+        
+        setInterval(() => {
+            gsap.to(animatedText, {
+                opacity: 0,
+                y: -20,
+                duration: 0.5,
+                onComplete: () => {
+                    wordIndex = (wordIndex + 1) % words.length;
+                    animatedText.textContent = words[wordIndex];
+                    gsap.to(animatedText, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5
+                    });
+                }
+            });
+        }, 3000);
+
+        // Scroll Animations
+        gsap.utils.toArray('.feature-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.1
+            });
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 85%",
+                    once: true
+                },
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                ease: "power2.out"
+            });
+        });
+
+        // Step animations
+        gsap.utils.toArray('.step-item').forEach((step, i) => {
+            gsap.from(step, {
+                scrollTrigger: {
+                    trigger: step,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.2
+            });
+        });
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        const testimonialDots = document.querySelectorAll('#testimonialDots button');
+        const totalTestimonials = 3;
+
+        function updateTestimonial(index) {
+            testimonialTrack.style.transform = `translateX(-${index * 100}%)`;
+            testimonialDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-gray-300', 'dark:bg-gray-600');
+                    dot.classList.add('bg-primary-purple');
+                } else {
+                    dot.classList.add('bg-gray-300', 'dark:bg-gray-600');
+                    dot.classList.remove('bg-primary-purple');
+                }
+            });
+            currentTestimonial = index;
+        }
+
+        document.getElementById('nextTestimonial').addEventListener('click', () => {
+            updateTestimonial((currentTestimonial + 1) % totalTestimonials);
+        });
+
+        document.getElementById('prevTestimonial').addEventListener('click', () => {
+            updateTestimonial((currentTestimonial - 1 + totalTestimonials) % totalTestimonials);
+        });
+
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => updateTestimonial(index));
+        });
+
+        // Auto-play testimonials
+        setInterval(() => {
+            updateTestimonial((currentTestimonial + 1) % totalTestimonials);
+        }, 5000);
+
+        // Pricing Toggle
+        const pricingToggle = document.getElementById('pricingToggle');
+        const priceAmounts = document.querySelectorAll('.price-amount');
+        
+        pricingToggle.addEventListener('change', (e) => {
+            const isYearly = e.target.checked;
+            priceAmounts.forEach(price => {
+                const monthly = price.getAttribute('data-monthly');
+                const yearly = price.getAttribute('data-yearly');
+                gsap.to(price, {
+                    opacity: 0,
+                    y: -10,
+                    duration: 0.2,
+                    onComplete: () => {
+                        price.textContent = '$' + (isYearly ? yearly : monthly);
+                        gsap.to(price, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.2
+                        });
+                    }
+                });
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('i');
+                const isActive = content.classList.contains('active');
+                
+                // Close all others
+                document.querySelectorAll('.accordion-content').forEach(c => {
+                    c.classList.remove('active');
+                    c.style.maxHeight = null;
+                });
+                document.querySelectorAll('.faq-trigger i').forEach(i => {
+                    i.style.transform = 'rotate(0deg)';
+                });
+                
+                // Toggle current
+                if (!isActive) {
+                    content.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Chat Widget
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.toggle('hidden');
+        });
+
+        // Back to Top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form Submissions
+        document.getElementById('subscribeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Thank you for subscribing! Check your email for confirmation.');
+            e.target.reset();
+        });
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add click handlers to all buttons for demo
+        document.querySelectorAll('button').forEach(btn => {
+            if (!btn.id && !btn.classList.contains('faq-trigger') && !btn.classList.contains('chat-toggle')) {
+                btn.addEventListener('click', (e) => {
+                    if (!e.target.closest('form') && !e.target.closest('#testimonialSlider')) {
+                        showToast('Coming soon! This feature is under development.');
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

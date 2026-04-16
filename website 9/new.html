@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drape & Co. — Premium Fashion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#fdf8f0',
+              100: '#faefd9',
+              200: '#f3d9a8',
+              300: '#e9bc6d',
+              400: '#de9c3a',
+              500: '#c97f1e',
+              600: '#a96317',
+              700: '#864b15',
+              800: '#6e3c17',
+              900: '#5c3215',
+            },
+            ink: '#1a1108',
+          },
+          animation: {
+            'slide-in-left':  'slideInLeft 0.5s ease forwards',
+            'fade-up':        'fadeUp 0.6s ease forwards',
+            'ticker':         'ticker 30s linear infinite',
+          },
+          keyframes: {
+            slideInLeft: { '0%': { transform: 'translateX(-100%)', opacity: 0 }, '100%': { transform: 'translateX(0)', opacity: 1 } },
+            fadeUp:      { '0%': { transform: 'translateY(20px)',  opacity: 0 }, '100%': { transform: 'translateY(0)',  opacity: 1 } },
+            ticker:      { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Global ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: #1a1108; background: #fff; }
+
+    /* ── Announcement ticker ── */
+    .ticker-wrap { overflow: hidden; }
+    .ticker-track { display: flex; width: max-content; animation: ticker 30s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    /* ── Hero slider ── */
+    .hero-slide { display: none; }
+    .hero-slide.active { display: flex; }
+
+    /* ── Category card hover ── */
+    .cat-card img { transition: transform 0.45s cubic-bezier(.25,.46,.45,.94); }
+    .cat-card:hover img { transform: scale(1.07); }
+    .cat-card .overlay { transition: opacity 0.3s; }
+    .cat-card:hover .overlay { opacity: 1 !important; }
+
+    /* ── Product card ── */
+    .product-card { position: relative; overflow: hidden; }
+    .product-card .quick-actions { transform: translateY(100%); transition: transform 0.35s ease; }
+    .product-card:hover .quick-actions { transform: translateY(0); }
+    .product-card .wish-btn { opacity: 0; transform: scale(0.7); transition: opacity .3s, transform .3s; }
+    .product-card:hover .wish-btn { opacity: 1; transform: scale(1); }
+    .product-card img { transition: transform 0.45s cubic-bezier(.25,.46,.45,.94); }
+    .product-card:hover img { transform: scale(1.05); }
+
+    /* ── Testimonials slider ── */
+    .testimonial-track { display: flex; transition: transform 0.5s ease; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { transition: transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.35s; }
+    #mobile-menu.hidden { display: none; }
+
+    /* ── Sticky header shrink ── */
+    #main-header { transition: padding 0.3s, box-shadow 0.3s; }
+    #main-header.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.08); }
+
+    /* ── Promo banner gradient ── */
+    .promo-gradient { background: linear-gradient(135deg, #1a1108 0%, #3b2206 50%, #c97f1e 100%); }
+
+    /* ── Section reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Wishlist active ── */
+    .wished { color: #ef4444; }
+
+    /* ── Badge ── */
+    .badge { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 2px; }
+
+    /* Cart count badge */
+    #cart-count { min-width: 18px; height: 18px; font-size: 10px; }
+
+    /* ── Search overlay ── */
+    #search-overlay { transition: opacity 0.3s; }
+
+    /* ── Newsletter input focus ── */
+    #nl-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(201,127,30,.35); }
+  </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<!-- ══════════════════════════════════════════
+     ANNOUNCEMENT BAR
+════════════════════════════════════════════ -->
+<div class="bg-ink text-brand-300 py-2 text-xs font-body font-medium ticker-wrap">
+  <div class="ticker-track">
+    <span class="mx-12">🎉 Free shipping on orders over Rs. 2,500</span>
+    <span class="mx-12">✨ New Summer Collection 2025 — Shop Now</span>
+    <span class="mx-12">🔖 Use code <strong>DRAPE10</strong> for 10% off your first order</span>
+    <span class="mx-12">📦 Easy 30-day returns &amp; exchanges</span>
+    <span class="mx-12">🌟 Authentic fabrics, ethically sourced</span>
+    <!-- duplicate for seamless loop -->
+    <span class="mx-12">🎉 Free shipping on orders over Rs. 2,500</span>
+    <span class="mx-12">✨ New Summer Collection 2025 — Shop Now</span>
+    <span class="mx-12">🔖 Use code <strong>DRAPE10</strong> for 10% off your first order</span>
+    <span class="mx-12">📦 Easy 30-day returns &amp; exchanges</span>
+    <span class="mx-12">🌟 Authentic fabrics, ethically sourced</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════ -->
+<header id="main-header" class="sticky top-0 z-50 bg-white border-b border-stone-100">
+
+  <!-- Top utility bar -->
+  <div class="bg-brand-50 border-b border-brand-100 hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center py-1.5 text-xs text-stone-500 font-body">
+      <span>Welcome to Drape &amp; Co. — Pakistan's Premium Fashion Destination</span>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-brand-600 transition-colors">Order Tracking</a>
+        <a href="#" class="hover:text-brand-600 transition-colors">Help &amp; FAQ</a>
+        <a href="#" class="hover:text-brand-600 transition-colors">Store Locator</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main header row -->
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4 lg:gap-8">
+
+    <!-- Hamburger (mobile) -->
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-1" aria-label="Open menu">
+      <span class="w-6 h-0.5 bg-ink block transition-all" id="h-top"></span>
+      <span class="w-6 h-0.5 bg-ink block transition-all" id="h-mid"></span>
+      <span class="w-6 h-0.5 bg-ink block transition-all" id="h-bot"></span>
+    </button>
+
+    <!-- Logo -->
+    <a href="#" class="flex-shrink-0 flex items-center gap-2 group">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="6" fill="#1a1108"/>
+        <path d="M8 10 C8 10 14 8 18 14 C22 20 26 10 28 14 L28 26 C26 22 22 28 18 22 C14 16 10 24 8 22 Z" fill="#c97f1e"/>
+      </svg>
+      <div class="leading-none">
+        <span class="block font-display font-bold text-xl text-ink group-hover:text-brand-600 transition-colors">Drape</span>
+        <span class="block text-[10px] font-body font-medium tracking-widest text-brand-500 uppercase">&amp; Co.</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-1 flex-1">
+      <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-ink hover:text-brand-500 transition-colors relative group">
+        Home
+        <span class="absolute bottom-0 left-3 right-3 h-0.5 bg-brand-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+      </a>
+      <!-- Shop mega dropdown -->
+      <div class="relative group">
+        <button class="nav-link px-3 py-2 text-sm font-medium text-ink hover:text-brand-500 transition-colors flex items-center gap-1">
+          Shop
+          <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="absolute top-full left-0 mt-1 w-56 bg-white border border-stone-100 shadow-xl rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+          <a href="#" class="block px-5 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">New Arrivals</a>
+          <a href="#" class="block px-5 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Women's Wear</a>
+          <a href="#" class="block px-5 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Men's Collection</a>
+          <a href="#" class="block px-5 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Kids &amp; Teens</a>
+          <a href="#" class="block px-5 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Accessories</a>
+          <hr class="my-1 border-stone-100"/>
+          <a href="#" class="block px-5 py-2.5 text-sm font-medium text-brand-600 hover:bg-brand-50 transition-colors">🔥 Sale</a>
+        </div>
+      </div>
+      <a href="#categories" class="nav-link px-3 py-2 text-sm font-medium text-ink hover:text-brand-500 transition-colors relative group">
+        Categories
+        <span class="absolute bottom-0 left-3 right-3 h-0.5 bg-brand-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+      </a>
+      <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-ink hover:text-brand-500 transition-colors relative group">
+        About
+        <span class="absolute bottom-0 left-3 right-3 h-0.5 bg-brand-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+      </a>
+      <a href="#" class="nav-link px-3 py-2 text-sm font-medium text-ink hover:text-brand-500 transition-colors relative group">
+        Contact
+        <span class="absolute bottom-0 left-3 right-3 h-0.5 bg-brand-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+      </a>
+    </nav>
+
+    <!-- Search bar (desktop) -->
+    <div class="hidden md:flex flex-1 max-w-sm relative">
+      <input type="text" placeholder="Search products…"
+        class="w-full pl-4 pr-10 py-2 text-sm border border-stone-200 rounded-full focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition-all bg-stone-50 focus:bg-white" />
+      <button class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-brand-500 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+    </div>
+
+    <!-- Right icons -->
+    <div class="flex items-center gap-1 ml-auto lg:ml-0">
+      <!-- Search icon mobile -->
+      <button id="search-btn" class="md:hidden p-2 hover:text-brand-500 transition-colors" aria-label="Search">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+
+      <!-- Wishlist -->
+      <button class="p-2 hover:text-brand-500 transition-colors relative" aria-label="Wishlist">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+
+      <!-- Cart -->
+      <button id="cart-btn" class="p-2 hover:text-brand-500 transition-colors relative" aria-label="Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-brand-500 text-white rounded-full flex items-center justify-center font-bold">0</span>
+      </button>
+
+      <!-- User -->
+      <div class="relative group">
+        <button class="p-2 hover:text-brand-500 transition-colors" aria-label="Account">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <div class="absolute right-0 top-full mt-1 w-44 bg-white border border-stone-100 shadow-xl rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+          <a href="#" class="block px-4 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Sign In</a>
+          <a href="#" class="block px-4 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Create Account</a>
+          <hr class="my-1 border-stone-100"/>
+          <a href="#" class="block px-4 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">My Orders</a>
+          <a href="#" class="block px-4 py-2.5 text-sm hover:bg-brand-50 hover:text-brand-600 transition-colors">Wishlist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-100 px-4 pb-4">
+    <!-- Mobile search -->
+    <div class="relative mt-4 mb-3">
+      <input type="text" placeholder="Search products…"
+        class="w-full pl-4 pr-10 py-2.5 text-sm border border-stone-200 rounded-full focus:outline-none focus:border-brand-400 bg-stone-50" />
+      <button class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col">
+      <a href="#" class="py-3 border-b border-stone-50 text-sm font-medium text-ink hover:text-brand-500">Home</a>
+      <a href="#" class="py-3 border-b border-stone-50 text-sm font-medium text-ink hover:text-brand-500">Shop</a>
+      <a href="#categories" class="py-3 border-b border-stone-50 text-sm font-medium text-ink hover:text-brand-500">Categories</a>
+      <a href="#" class="py-3 border-b border-stone-50 text-sm font-medium text-ink hover:text-brand-500">About</a>
+      <a href="#" class="py-3 text-sm font-medium text-ink hover:text-brand-500">Contact</a>
+    </nav>
+    <div class="flex gap-3 mt-4">
+      <a href="#" class="flex-1 text-center py-2 text-sm border border-ink rounded-full font-medium hover:bg-ink hover:text-white transition-colors">Sign In</a>
+      <a href="#" class="flex-1 text-center py-2 text-sm border border-brand-500 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-colors">Register</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO SLIDER
+════════════════════════════════════════════ -->
+<section id="hero" class="relative overflow-hidden bg-stone-900" style="min-height:520px">
+
+  <!-- Slide 1 -->
+  <div class="hero-slide active absolute inset-0 flex items-center"
+       style="background: linear-gradient(135deg, #1a1108 0%, #3b2206 60%, #6b3810 100%);">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full flex flex-col md:flex-row items-center gap-10" style="min-height:520px">
+      <div class="flex-1 py-20 text-center md:text-left">
+        <span class="badge bg-brand-500 text-white mb-4 inline-block">New Collection 2025</span>
+        <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-black text-white leading-none mb-6">
+          Summer <br/><span class="text-brand-400">Luxe</span><br/>Edit
+        </h1>
+        <p class="text-stone-300 font-body text-base md:text-lg max-w-md mb-8 leading-relaxed">
+          Discover our curated collection of handcrafted lawn & chiffon ensembles. Elegance woven into every thread.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a href="#featured" class="px-8 py-3.5 bg-brand-500 hover:bg-brand-400 text-white font-semibold rounded-full transition-all text-sm tracking-wide shadow-lg shadow-brand-900/30 hover:shadow-brand-500/40 hover:scale-105">
+            Shop Now →
+          </a>
+          <a href="#categories" class="px-8 py-3.5 border border-white/30 hover:border-white text-white font-semibold rounded-full transition-all text-sm tracking-wide backdrop-blur-sm hover:bg-white/10">
+            Explore Categories
+          </a>
+        </div>
+      </div>
+      <div class="hidden md:flex flex-1 justify-center items-end relative" style="min-height:400px">
+        <div class="absolute inset-0 flex items-end justify-center">
+          <svg viewBox="0 0 320 480" class="w-64 lg:w-80 opacity-25" fill="none">
+            <ellipse cx="160" cy="400" rx="120" ry="40" fill="#c97f1e"/>
+            <rect x="100" y="80" width="120" height="300" rx="60" fill="#c97f1e" opacity=".6"/>
+            <rect x="120" y="60" width="80" height="60" rx="40" fill="#e9bc6d" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="relative z-10 w-60 lg:w-72 h-80 lg:h-96 rounded-3xl overflow-hidden shadow-2xl"
+          style="background:linear-gradient(135deg,#c97f1e22,#c97f1e44);">
+          <div class="w-full h-full flex items-center justify-center">
+            <span class="font-display text-brand-300/40 text-8xl font-black">D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- decorative circles -->
+    <div class="absolute top-10 right-10 w-64 h-64 rounded-full border border-brand-800/40 hidden md:block"></div>
+    <div class="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-brand-900/20 hidden md:block"></div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide absolute inset-0 flex items-center"
+       style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full" style="min-height:520px; display:flex; align-items:center">
+      <div class="max-w-xl py-20">
+        <span class="badge bg-white/20 text-white mb-4 inline-block">Exclusive Sale</span>
+        <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-black text-white leading-none mb-6">
+          Up To <span class="text-yellow-400">50%</span><br/>Off Winter<br/>Staples
+        </h1>
+        <p class="text-stone-300 font-body text-base md:text-lg max-w-md mb-8 leading-relaxed">
+          Limited-time deals on our premium khaddar and wool collection. Warmth never looked this good.
+        </p>
+        <a href="#" class="inline-block px-8 py-3.5 bg-yellow-400 hover:bg-yellow-300 text-ink font-bold rounded-full transition-all text-sm tracking-wide hover:scale-105 shadow-lg">
+          Grab the Deal →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide absolute inset-0 flex items-center"
+       style="background: linear-gradient(135deg, #3d0030 0%, #7b0050 50%, #c2185b 100%);">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full" style="min-height:520px; display:flex; align-items:center">
+      <div class="max-w-xl py-20">
+        <span class="badge bg-white/20 text-white mb-4 inline-block">Festive Edition</span>
+        <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-black text-white leading-none mb-6">
+          Bridal &amp;<br/>Festive<br/><span class="text-pink-300">Elegance</span>
+        </h1>
+        <p class="text-stone-300 font-body text-base md:text-lg max-w-md mb-8 leading-relaxed">
+          Crafted for your most precious moments. Explore our hand-embroidered formal wear collection.
+        </p>
+        <a href="#" class="inline-block px-8 py-3.5 bg-white hover:bg-pink-50 text-ink font-bold rounded-full transition-all text-sm tracking-wide hover:scale-105 shadow-lg">
+          View Bridal →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider controls -->
+  <button id="hero-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm text-white flex items-center justify-center transition-all border border-white/20">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button id="hero-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm text-white flex items-center justify-center transition-all border border-white/20">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+    <button class="hero-dot w-2 h-2 rounded-full bg-white transition-all"></button>
+    <button class="hero-dot w-2 h-2 rounded-full bg-white/40 transition-all"></button>
+    <button class="hero-dot w-2 h-2 rounded-full bg-white/40 transition-all"></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRUST BADGES
+════════════════════════════════════════════ -->
+<div class="bg-brand-50 border-y border-brand-100">
+  <div class="max-w-7xl mx-auto px-4 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-ink">Free Delivery</div>
+        <div class="text-[11px] text-stone-500">On orders over Rs. 2,500</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-ink">Easy Returns</div>
+        <div class="text-[11px] text-stone-500">30-day hassle-free returns</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-ink">Secure Payment</div>
+        <div class="text-[11px] text-stone-500">100% secure checkout</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-ink">24/7 Support</div>
+        <div class="text-[11px] text-stone-500">Always here to help</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CATEGORY SECTION
+════════════════════════════════════════════ -->
+<section id="categories" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <!-- Section header -->
+    <div class="text-center mb-10 reveal">
+      <span class="text-brand-500 font-body font-semibold text-sm tracking-widest uppercase">Browse By</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-ink mt-1 mb-3">Shop Categories</h2>
+      <p class="text-stone-500 font-body text-sm max-w-md mx-auto">Explore our curated selection of premium Pakistani fashion.</p>
+    </div>
+
+    <!-- Category grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 reveal">
+
+      <!-- Category cards generated by JS -->
+      <div id="cat-grid"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FEATURED PRODUCTS
+════════════════════════════════════════════ -->
+<section id="featured" class="py-16 bg-stone-50">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <span class="text-brand-500 font-body font-semibold text-sm tracking-widest uppercase">Hand-picked for you</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-ink mt-1">Featured Products</h2>
+      </div>
+      <div class="flex gap-2">
+        <button data-filter="all" class="filter-btn px-4 py-1.5 text-xs font-semibold rounded-full bg-ink text-white transition-all">All</button>
+        <button data-filter="women" class="filter-btn px-4 py-1.5 text-xs font-semibold rounded-full bg-white text-stone-600 border border-stone-200 hover:bg-ink hover:text-white transition-all">Women</button>
+        <button data-filter="men" class="filter-btn px-4 py-1.5 text-xs font-semibold rounded-full bg-white text-stone-600 border border-stone-200 hover:bg-ink hover:text-white transition-all">Men</button>
+        <button data-filter="kids" class="filter-btn px-4 py-1.5 text-xs font-semibold rounded-full bg-white text-stone-600 border border-stone-200 hover:bg-ink hover:text-white transition-all">Kids</button>
+      </div>
+    </div>
+
+    <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"></div>
+
+    <div class="text-center mt-10">
+      <a href="#" class="inline-block px-10 py-3.5 border-2 border-ink text-ink font-semibold rounded-full hover:bg-ink hover:text-white transition-all text-sm tracking-wide">
+        View All Products →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROMOTIONAL BANNER
+════════════════════════════════════════════ -->
+<section class="promo-gradient py-20 relative overflow-hidden reveal">
+  <div class="absolute inset-0 opacity-10">
+    <svg viewBox="0 0 100 100" class="w-full h-full" preserveAspectRatio="none">
+      <pattern id="pgrid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width=".5"/>
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#pgrid)"/>
+    </svg>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center gap-10 text-center md:text-left">
+    <div class="flex-1">
+      <span class="badge bg-brand-400/30 text-brand-300 mb-4 inline-block">Limited Time</span>
+      <h2 class="font-display text-3xl md:text-5xl font-black text-white mb-4 leading-tight">
+        Flat 30% Off<br/>on Unstitched<br/><span class="text-brand-400">Lawn Suits</span>
+      </h2>
+      <p class="text-stone-300 font-body mb-8 max-w-md leading-relaxed">
+        Our premium 3-piece lawn collections are now available at the best prices of the season. Limited stock — don't miss out.
+      </p>
+      <a href="#" class="inline-block px-8 py-3.5 bg-brand-400 hover:bg-brand-300 text-ink font-bold rounded-full transition-all text-sm hover:scale-105 shadow-lg shadow-brand-900/40">
+        Shop the Sale →
+      </a>
+    </div>
+    <div class="flex-shrink-0 flex gap-4">
+      <div class="text-center">
+        <div id="promo-hours" class="font-display text-5xl font-black text-white">00</div>
+        <div class="text-brand-400 text-xs font-semibold tracking-widest uppercase mt-1">Hours</div>
+      </div>
+      <div class="text-center self-start mt-2 text-white/40 font-display text-4xl font-black">:</div>
+      <div class="text-center">
+        <div id="promo-mins" class="font-display text-5xl font-black text-white">00</div>
+        <div class="text-brand-400 text-xs font-semibold tracking-widest uppercase mt-1">Mins</div>
+      </div>
+      <div class="text-center self-start mt-2 text-white/40 font-display text-4xl font-black">:</div>
+      <div class="text-center">
+        <div id="promo-secs" class="font-display text-5xl font-black text-white">00</div>
+        <div class="text-brand-400 text-xs font-semibold tracking-widest uppercase mt-1">Secs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     LATEST PRODUCTS
+════════════════════════════════════════════ -->
+<section id="latest" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <span class="text-brand-500 font-body font-semibold text-sm tracking-widest uppercase">Just In</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-ink mt-1">Latest Arrivals</h2>
+      </div>
+      <a href="#" class="text-sm font-semibold text-brand-500 hover:text-brand-700 transition-colors flex items-center gap-1">
+        See All New Arrivals
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div id="latest-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BRAND / PARTNERS MARQUEE
+════════════════════════════════════════════ -->
+<div class="py-10 bg-stone-50 border-y border-stone-100 overflow-hidden">
+  <div class="text-center mb-6">
+    <span class="text-stone-400 font-body text-xs font-semibold tracking-widest uppercase">As Seen In &amp; Trusted By</span>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-track items-center">
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">Dawn</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">Geo TV</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">The News</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">Tribune</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">ARY Digital</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">HUM TV</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">Dawn</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">Geo TV</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">The News</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">Tribune</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">ARY Digital</span>
+      <span class="mx-10 font-display text-2xl font-bold text-stone-300 whitespace-nowrap">HUM TV</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CUSTOMER REVIEWS
+════════════════════════════════════════════ -->
+<section class="py-16 bg-white reveal">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="text-brand-500 font-body font-semibold text-sm tracking-widest uppercase">Social Proof</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-ink mt-1 mb-2">What Our Customers Say</h2>
+      <div class="flex items-center justify-center gap-1 mt-3">
+        <div class="flex">
+          <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.74l-4 3.9.95 5.51L10 13.5l-4.95 2.65L6 10.64 2 6.74l5.61-.9L10 1z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.74l-4 3.9.95 5.51L10 13.5l-4.95 2.65L6 10.64 2 6.74l5.61-.9L10 1z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.74l-4 3.9.95 5.51L10 13.5l-4.95 2.65L6 10.64 2 6.74l5.61-.9L10 1z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.74l-4 3.9.95 5.51L10 13.5l-4.95 2.65L6 10.64 2 6.74l5.61-.9L10 1z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.74l-4 3.9.95 5.51L10 13.5l-4.95 2.65L6 10.64 2 6.74l5.61-.9L10 1z"/></svg>
+        </div>
+        <span class="text-stone-500 text-sm font-body ml-2">4.8 out of 5 from 2,400+ reviews</span>
+      </div>
+    </div>
+
+    <!-- Testimonials slider -->
+    <div class="relative overflow-hidden">
+      <div id="testimonial-track" class="testimonial-track gap-5"></div>
+      <button id="test-prev" class="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-stone-200 shadow flex items-center justify-center hover:border-brand-300 transition-all z-10">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button id="test-next" class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-stone-200 shadow flex items-center justify-center hover:border-brand-300 transition-all z-10">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div id="test-dots" class="flex justify-center gap-2 mt-6"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NEWSLETTER
+════════════════════════════════════════════ -->
+<section class="py-16 bg-ink relative overflow-hidden reveal">
+  <div class="absolute inset-0 opacity-5">
+    <svg viewBox="0 0 200 200" class="w-full h-full" preserveAspectRatio="none">
+      <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="1.5" fill="white"/>
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#dots)"/>
+    </svg>
+  </div>
+  <div class="max-w-2xl mx-auto px-4 text-center relative z-10">
+    <span class="badge bg-brand-500/30 text-brand-300 mb-4 inline-block">Stay in the loop</span>
+    <h2 class="font-display text-3xl md:text-4xl font-black text-white mb-3">
+      Get 10% Off Your First Order
+    </h2>
+    <p class="text-stone-400 font-body mb-8 leading-relaxed">
+      Subscribe to our newsletter for exclusive deals, new arrivals, and style inspiration delivered straight to your inbox.
+    </p>
+    <form id="nl-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input type="email" id="nl-input" placeholder="Enter your email address"
+        class="flex-1 px-5 py-3.5 rounded-full text-sm font-body bg-white/10 text-white placeholder-stone-500 border border-white/15 focus:border-brand-400 transition-all"
+        required />
+      <button type="submit"
+        class="px-7 py-3.5 bg-brand-500 hover:bg-brand-400 text-white font-semibold rounded-full text-sm transition-all hover:scale-105 whitespace-nowrap shadow-lg">
+        Subscribe →
+      </button>
+    </form>
+    <p id="nl-success" class="hidden mt-4 text-brand-400 font-semibold text-sm">🎉 You're subscribed! Check your inbox for your discount code.</p>
+    <p class="text-stone-600 text-xs mt-4 font-body">No spam. Unsubscribe at any time. We respect your privacy.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-stone-950 text-stone-400 font-body">
+
+  <!-- Main footer -->
+  <div class="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    <!-- Col 1: Brand info -->
+    <div>
+      <a href="#" class="flex items-center gap-2 mb-5">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="6" fill="#c97f1e"/><path d="M8 10 C8 10 14 8 18 14 C22 20 26 10 28 14 L28 26 C26 22 22 28 18 22 C14 16 10 24 8 22 Z" fill="#1a1108"/></svg>
+        <div class="leading-none">
+          <span class="block font-display font-bold text-lg text-white">Drape</span>
+          <span class="block text-[10px] font-semibold tracking-widest text-brand-500 uppercase">&amp; Co.</span>
+        </div>
+      </a>
+      <p class="text-sm leading-relaxed mb-5">
+        Pakistan's premier destination for contemporary and traditional fashion. Quality fabric, timeless design.
+      </p>
+      <div class="flex flex-col gap-2 text-sm">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          123 Fashion Street, Gulberg III, Lahore
+        </span>
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h-1.08z" transform="translate(1,1)"/></svg>
+          +92 300 1234567
+        </span>
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          hello@drapeandco.pk
+        </span>
+      </div>
+    </div>
+
+    <!-- Col 2: Quick Links -->
+    <div>
+      <h4 class="font-display font-bold text-white mb-5 text-base">Quick Links</h4>
+      <ul class="flex flex-col gap-2.5 text-sm">
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Home</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Shop All</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>New Arrivals</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Sale &amp; Offers</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>About Us</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Blog</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Customer Support -->
+    <div>
+      <h4 class="font-display font-bold text-white mb-5 text-base">Customer Support</h4>
+      <ul class="flex flex-col gap-2.5 text-sm">
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>My Account</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Order Tracking</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Shipping Policy</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Return &amp; Exchange</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Size Guide</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><span class="text-brand-600">›</span>Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 4: Social Media -->
+    <div>
+      <h4 class="font-display font-bold text-white mb-5 text-base">Follow Us</h4>
+      <p class="text-sm mb-5 leading-relaxed">Stay connected for style inspiration, flash sales, and behind-the-scenes content.</p>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-stone-900 hover:bg-[#1877f2] text-stone-400 hover:text-white transition-all text-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Facebook
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-stone-900 hover:bg-gradient-to-r hover:from-[#f09433] hover:via-[#e6683c] hover:to-[#dc2743] text-stone-400 hover:text-white transition-all text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-stone-900 hover:bg-[#ff0000] text-stone-400 hover:text-white transition-all text-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          YouTube
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-stone-900 hover:bg-[#25d366] text-stone-400 hover:text-white transition-all text-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <!-- Payment methods -->
+      <div class="mt-6">
+        <p class="text-xs text-stone-600 mb-3 font-semibold uppercase tracking-wider">We Accept</p>
+        <div class="flex gap-2 flex-wrap">
+          <span class="px-3 py-1.5 bg-stone-900 rounded text-xs text-stone-400 font-medium border border-stone-800">JazzCash</span>
+          <span class="px-3 py-1.5 bg-stone-900 rounded text-xs text-stone-400 font-medium border border-stone-800">EasyPaisa</span>
+          <span class="px-3 py-1.5 bg-stone-900 rounded text-xs text-stone-400 font-medium border border-stone-800">Visa</span>
+          <span class="px-3 py-1.5 bg-stone-900 rounded text-xs text-stone-400 font-medium border border-stone-800">MC</span>
+          <span class="px-3 py-1.5 bg-stone-900 rounded text-xs text-stone-400 font-medium border border-stone-800">COD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-600">
+      <span>© 2025 Drape &amp; Co. All rights reserved.</span>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-stone-400 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-stone-400 transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-stone-400 transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     CART SIDEBAR
+════════════════════════════════════════════ -->
+<div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-sm" onclick="toggleCart()"></div>
+<aside id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-50 shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-stone-100">
+    <h3 class="font-display font-bold text-lg text-ink">Your Cart <span id="cart-sidebar-count" class="text-sm text-stone-400 font-body">(0 items)</span></h3>
+    <button onclick="toggleCart()" class="p-2 hover:text-brand-500 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4">
+    <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-stone-400">
+      <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p class="text-sm font-semibold">Your cart is empty</p>
+      <p class="text-xs mt-1">Add some items to get started!</p>
+    </div>
+    <div id="cart-list" class="flex flex-col gap-4"></div>
+  </div>
+  <div class="border-t border-stone-100 px-5 py-4">
+    <div class="flex justify-between items-center mb-4">
+      <span class="font-semibold text-ink">Total:</span>
+      <span id="cart-total" class="font-display font-bold text-xl text-brand-600">Rs. 0</span>
+    </div>
+    <button class="w-full py-3.5 bg-ink text-white font-semibold rounded-full hover:bg-brand-600 transition-all text-sm">
+      Proceed to Checkout →
+    </button>
+    <button onclick="toggleCart()" class="w-full py-2.5 mt-2 text-sm text-stone-500 hover:text-ink transition-colors">
+      Continue Shopping
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════
+     SCROLL TO TOP
+════════════════════════════════════════════ -->
+<button id="scroll-top" class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-brand-500 text-white shadow-lg opacity-0 pointer-events-none transition-all hover:bg-brand-400 hover:scale-110 z-40 flex items-center justify-center" aria-label="Scroll to top">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+/* ────────────────────────────────────────
+   DATA
+──────────────────────────────────────── */
+
+const CATEGORIES = [
+  { name: 'Lawn Suits',   color: '#fdf8f0', accent: '#c97f1e', emoji: '👗' },
+  { name: 'Khaddar',      color: '#f0f4fd', accent: '#3b5bdb', emoji: '🧣' },
+  { name: 'Chiffon',      color: '#fdf0f8', accent: '#c2185b', emoji: '✨' },
+  { name: 'Kurta Sets',   color: '#f0fdf4', accent: '#2e7d32', emoji: '👘' },
+  { name: 'Kids Wear',    color: '#fff8f0', accent: '#f57c00', emoji: '🧒' },
+  { name: 'Accessories',  color: '#f0fdff', accent: '#0097a7', emoji: '👜' },
+];
+
+// Placeholder pastel color pairs for product cards
+const CARD_COLORS = [
+  { bg: 'hsl(35,40%,92%)',  pattern: 'hsl(35,30%,80%)' },
+  { bg: 'hsl(200,30%,90%)', pattern: 'hsl(200,25%,78%)' },
+  { bg: 'hsl(340,35%,92%)', pattern: 'hsl(340,28%,80%)' },
+  { bg: 'hsl(120,20%,90%)', pattern: 'hsl(120,18%,78%)' },
+  { bg: 'hsl(260,30%,92%)', pattern: 'hsl(260,24%,80%)' },
+  { bg: 'hsl(50,40%,92%)',  pattern: 'hsl(50,32%,80%)' },
+];
+
+const FEATURED_PRODUCTS = [
+  { id:1,  name:'Embroidered Lawn 3-Piece',     price:3200, original:4500, badge:'Sale',   cat:'women', rating:4.8, reviews:124 },
+  { id:2,  name:'Printed Chiffon Dupatta Set',  price:2800, original:null, badge:'New',    cat:'women', rating:4.6, reviews:87  },
+  { id:3,  name:'Men\'s Shalwar Kameez',        price:2100, original:2800, badge:'Hot',    cat:'men',   rating:4.7, reviews:203 },
+  { id:4,  name:'Khaddar Winter Shawl',         price:1800, original:null, badge:null,     cat:'women', rating:4.5, reviews:56  },
+  { id:5,  name:'Kids Party Frock',             price:1400, original:1900, badge:'Sale',   cat:'kids',  rating:4.9, reviews:78  },
+  { id:6,  name:'Formal Silk Kurta',            price:4200, original:null, badge:'New',    cat:'men',   rating:4.4, reviews:41  },
+  { id:7,  name:'Digital Print Cotton Suit',    price:2500, original:3000, badge:'30%Off', cat:'women', rating:4.7, reviews:165 },
+  { id:8,  name:'Boys Summer Collection',       price:1200, original:null, badge:null,     cat:'kids',  rating:4.6, reviews:92  },
+];
+
+const LATEST_PRODUCTS = [
+  { id:9,  name:'Velvet Winter Shawl Suit',     price:5200, original:null, badge:'New',    cat:'women', rating:4.9, reviews:12  },
+  { id:10, name:'Lawn Summer 2-Piece',          price:1900, original:2400, badge:'New',    cat:'women', rating:4.7, reviews:34  },
+  { id:11, name:'Kurta Pajama Premium',         price:3100, original:null, badge:'New',    cat:'men',   rating:4.8, reviews:22  },
+  { id:12, name:'Toddler Eid Collection',       price:1600, original:2000, badge:'New',    cat:'kids',  rating:5.0, reviews:8   },
+];
+
+const TESTIMONIALS = [
+  { name:'Sana Mirza',    city:'Lahore',     stars:5, text:'Absolutely love the quality of the lawn fabric! The stitching is perfect and delivery was super fast. Highly recommend Drape & Co. to everyone.' },
+  { name:'Fatima Raza',   city:'Karachi',    stars:5, text:'I ordered a khaddar suit and it exceeded my expectations. The color is exactly as shown and the material is so soft. Will definitely reorder!' },
+  { name:'Ayesha Khan',   city:'Islamabad',  stars:4, text:'Great variety and competitive prices. The embroidery detail on my chiffon suit is stunning. Packaging was also very careful and neat.' },
+  { name:'Rabia Noor',    city:'Faisalabad', stars:5, text:'Been shopping here for 2 years and the quality has always been consistent. The customer service is very responsive and helpful.' },
+  { name:'Zara Ahmed',    city:'Multan',     stars:4, text:'Loved the printed cotton suit. Fits perfectly. The only thing I\'d love is more sizes. Overall a great experience — will shop again!' },
+];
+
+/* ────────────────────────────────────────
+   STATE
+──────────────────────────────────────── */
+let cart = [];
+let currentSlide = 0;
+let testIndex = 0;
+let heroInterval;
+
+/* ────────────────────────────────────────
+   HELPER: format price
+──────────────────────────────────────── */
+function fmt(n) { return 'Rs. ' + n.toLocaleString('en-PK'); }
+
+/* ────────────────────────────────────────
+   HELPER: star rating HTML
+──────────────────────────────────────── */
+function stars(n) {
+  return Array.from({length:5}, (_,i) =>
+    `<svg class="w-3 h-3 ${i<Math.floor(n)?'text-yellow-400':'text-stone-200'} fill-current" viewBox="0 0 20 20">
+      <path d="M10 1l2.39 4.84L18 6.74l-4 3.9.95 5.51L10 13.5l-4.95 2.65L6 10.64 2 6.74l5.61-.9L10 1z"/>
+    </svg>`
+  ).join('');
+}
+
+/* ────────────────────────────────────────
+   HELPER: product card component
+──────────────────────────────────────── */
+function productCard(p, idx) {
+  const c = CARD_COLORS[idx % CARD_COLORS.length];
+  const badgeMap = { 'Sale':'bg-red-500','New':'bg-emerald-500','Hot':'bg-orange-500','30%Off':'bg-brand-500' };
+  const badgeClass = p.badge ? badgeMap[p.badge] || 'bg-brand-500' : '';
+
+  return `
+  <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow border border-stone-100"
+       data-cat="${p.cat}">
+    <!-- Product image placeholder -->
+    <div class="relative overflow-hidden aspect-[3/4]" style="background:${c.bg}">
+      <!-- SVG placeholder illustration -->
+      <svg viewBox="0 0 240 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="320" fill="${c.bg}"/>
+        <!-- Abstract fabric-like pattern -->
+        <g opacity="0.35">
+          <ellipse cx="120" cy="160" rx="70" ry="110" fill="${c.pattern}"/>
+          <ellipse cx="120" cy="80" rx="35" ry="45" fill="${c.pattern}"/>
+          <path d="M50 200 Q120 150 190 200 Q120 260 50 200Z" fill="${c.pattern}" opacity="0.6"/>
+        </g>
+        <text x="120" y="175" text-anchor="middle" font-size="48" fill="${c.pattern}" opacity="0.5" font-family="serif">👗</text>
+        <text x="120" y="300" text-anchor="middle" font-size="11" fill="${c.pattern}" opacity="0.7" font-family="sans-serif">Drape &amp; Co.</text>
+      </svg>
+
+      <!-- Badges -->
+      ${p.badge ? `<span class="absolute top-3 left-3 badge ${badgeClass} text-white">${p.badge}</span>` : ''}
+
+      <!-- Wishlist btn -->
+      <button class="wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white shadow flex items-center justify-center text-stone-400 hover:text-red-500 transition-colors"
+              onclick="toggleWish(this)" aria-label="Add to wishlist">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+
+      <!-- Add to Cart overlay -->
+      <div class="quick-actions absolute bottom-0 left-0 right-0 p-3">
+        <button class="w-full py-2.5 bg-ink/90 backdrop-blur-sm hover:bg-brand-500 text-white text-xs font-bold rounded-xl transition-all"
+                onclick="addToCart(${p.id}, '${p.name.replace(/'/g,"\\'")}', ${p.price})">
+          + Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product info -->
+    <div class="p-3.5">
+      <p class="text-xs text-stone-400 mb-1 capitalize">${p.cat === 'men' ? "Men's" : p.cat === 'kids' ? "Kids'" : "Women's"} Wear</p>
+      <h3 class="font-body font-semibold text-sm text-ink leading-snug mb-2 line-clamp-2">${p.name}</h3>
+      <!-- Stars -->
+      <div class="flex items-center gap-1 mb-2">
+        <div class="flex">${stars(p.rating)}</div>
+        <span class="text-[11px] text-stone-400">(${p.reviews})</span>
+      </div>
+      <!-- Price -->
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-brand-600">${fmt(p.price)}</span>
+        ${p.original ? `<span class="text-xs text-stone-400 line-through">${fmt(p.original)}</span>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ────────────────────────────────────────
+   RENDER: Categories
+──────────────────────────────────────── */
+function renderCategories() {
+  const grid = document.getElementById('cat-grid');
+  grid.style.display = 'contents';
+  grid.innerHTML = CATEGORIES.map(c => `
+    <div class="cat-card relative rounded-2xl overflow-hidden cursor-pointer group aspect-[3/4] col-span-1"
+         style="background:${c.color}; border: 1px solid ${c.accent}22;">
+      <div class="w-full h-full flex flex-col items-center justify-center p-4 gap-3">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl" style="background:${c.accent}18">
+          ${c.emoji}
+        </div>
+        <span class="font-display font-bold text-sm text-center text-ink">${c.name}</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${c.accent}15; color:${c.accent}">
+          Shop →
+        </span>
+      </div>
+      <div class="overlay absolute inset-0 flex items-center justify-center opacity-0"
+           style="background:${c.accent}cc">
+        <span class="text-white font-display font-bold text-sm">Explore ${c.name}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ────────────────────────────────────────
+   RENDER: Product grids
+──────────────────────────────────────── */
+function renderProductGrid(products, containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = products.map((p,i) => productCard(p, i)).join('');
+}
+
+/* ────────────────────────────────────────
+   RENDER: Testimonials
+──────────────────────────────────────── */
+function renderTestimonials() {
+  const track = document.getElementById('testimonial-track');
+  const dotsEl = document.getElementById('test-dots');
+
+  track.innerHTML = TESTIMONIALS.map((t,i) => `
+    <div class="testimonial-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-2">
+      <div class="bg-stone-50 rounded-2xl p-6 border border-stone-100 h-full flex flex-col">
+        <!-- Quote mark -->
+        <div class="text-5xl font-display text-brand-200 leading-none mb-3">"</div>
+        <p class="text-sm text-stone-600 font-body leading-relaxed flex-1 mb-4">${t.text}</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-sm text-white flex-shrink-0"
+               style="background:hsl(${i*60},50%,50%)">
+            ${t.name.charAt(0)}
+          </div>
+          <div>
+            <div class="font-semibold text-sm text-ink">${t.name}</div>
+            <div class="text-xs text-stone-400">${t.city}</div>
+          </div>
+          <div class="ml-auto flex">${stars(t.stars)}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Dots
+  const visibleCount = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+  const maxIndex = TESTIMONIALS.length - visibleCount;
+  dotsEl.innerHTML = Array.from({length: maxIndex + 1}, (_,i) =>
+    `<button class="test-dot w-2 h-2 rounded-full ${i===0?'bg-brand-500':'bg-stone-300'} transition-all" data-i="${i}"></button>`
+  ).join('');
+
+  dotsEl.querySelectorAll('.test-dot').forEach(btn => {
+    btn.addEventListener('click', () => { testIndex = +btn.dataset.i; updateTestimonials(); });
+  });
+}
+
+function updateTestimonials() {
+  const visibleCount = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+  const cardWidth = document.querySelector('.testimonial-card')?.offsetWidth || 0;
+  document.getElementById('testimonial-track').style.transform = `translateX(-${testIndex * cardWidth}px)`;
+  document.querySelectorAll('.test-dot').forEach((d,i) => {
+    d.classList.toggle('bg-brand-500', i === testIndex);
+    d.classList.toggle('bg-stone-300',  i !== testIndex);
+  });
+}
+
+/* ────────────────────────────────────────
+   HERO SLIDER
+──────────────────────────────────────── */
+function goToSlide(n) {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d  => { d.classList.add('bg-white/40'); d.classList.remove('bg-white'); });
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.remove('bg-white/40');
+  dots[currentSlide].classList.add('bg-white');
+}
+
+function startHeroAutoplay() {
+  heroInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+}
+
+document.getElementById('hero-next').addEventListener('click', () => { clearInterval(heroInterval); goToSlide(currentSlide+1); startHeroAutoplay(); });
+document.getElementById('hero-prev').addEventListener('click', () => { clearInterval(heroInterval); goToSlide(currentSlide-1); startHeroAutoplay(); });
+document.querySelectorAll('.hero-dot').forEach((d,i) => {
+  d.addEventListener('click', () => { clearInterval(heroInterval); goToSlide(i); startHeroAutoplay(); });
+});
+
+/* ────────────────────────────────────────
+   CART LOGIC
+──────────────────────────────────────── */
+function addToCart(id, name, price) {
+  const existing = cart.find(i => i.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ id, name, price, qty: 1 }); }
+  updateCartUI();
+  // Flash the cart button
+  const btn = document.getElementById('cart-btn');
+  btn.classList.add('text-brand-500');
+  setTimeout(() => btn.classList.remove('text-brand-500'), 800);
+  toggleCart(true);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+
+  document.getElementById('cart-count').textContent       = count || '';
+  document.getElementById('cart-count').style.display     = count ? 'flex' : 'none';
+  document.getElementById('cart-sidebar-count').textContent = `(${count} item${count !== 1 ? 's' : ''})`;
+  document.getElementById('cart-total').textContent        = fmt(total);
+
+  const listEl  = document.getElementById('cart-list');
+  const emptyEl = document.getElementById('cart-empty');
+  emptyEl.style.display = cart.length ? 'none' : 'flex';
+  listEl.innerHTML = cart.map(i => `
+    <div class="flex gap-3 items-start border-b border-stone-50 pb-4">
+      <div class="w-14 h-14 rounded-xl flex-shrink-0" style="background:hsl(35,30%,88%)"></div>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-semibold text-ink truncate">${i.name}</p>
+        <p class="text-xs text-stone-400 mt-0.5">Qty: ${i.qty}</p>
+        <p class="text-sm font-bold text-brand-600 mt-1">${fmt(i.price * i.qty)}</p>
+      </div>
+      <button onclick="removeFromCart(${i.id})" class="p-1 text-stone-300 hover:text-red-400 transition-colors flex-shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+
+function toggleCart(forceOpen) {
+  const sidebar = document.getElementById('cart-sidebar');
+  const overlay = document.getElementById('cart-overlay');
+  const isOpen  = !sidebar.classList.contains('translate-x-full');
+  if (forceOpen === true || (!isOpen === false && forceOpen !== true)) {
+    if (isOpen && forceOpen !== true) {
+      sidebar.classList.add('translate-x-full');
+      overlay.classList.add('hidden');
+    } else {
+      sidebar.classList.remove('translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+  } else {
+    sidebar.classList.remove('translate-x-full');
+    overlay.classList.remove('hidden');
+  }
+}
+
+document.getElementById('cart-btn').addEventListener('click', () => toggleCart());
+
+/* ────────────────────────────────────────
+   WISHLIST TOGGLE
+──────────────────────────────────────── */
+function toggleWish(btn) {
+  btn.classList.toggle('text-red-500');
+  const svg = btn.querySelector('svg path');
+  if (btn.classList.contains('text-red-500')) {
+    svg.setAttribute('fill', 'currentColor');
+  } else {
+    svg.setAttribute('fill', 'none');
+  }
+}
+
+/* ────────────────────────────────────────
+   PRODUCT FILTER
+──────────────────────────────────────── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.replace('bg-ink','bg-white');
+      b.classList.replace('text-white','text-stone-600');
+      b.classList.add('border','border-stone-200');
+    });
+    btn.classList.replace('bg-white','bg-ink');
+    btn.classList.replace('text-stone-600','text-white');
+    btn.classList.remove('border','border-stone-200');
+
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('#featured-grid .product-card').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+    });
+  });
+});
+
+/* ────────────────────────────────────────
+   MOBILE MENU
+──────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  if (menuOpen) {
+    mobileMenu.classList.remove('hidden');
+    document.getElementById('h-top').style.transform = 'translateY(8px) rotate(45deg)';
+    document.getElementById('h-mid').style.opacity = '0';
+    document.getElementById('h-bot').style.transform = 'translateY(-8px) rotate(-45deg)';
+  } else {
+    mobileMenu.classList.add('hidden');
+    document.getElementById('h-top').style.transform = '';
+    document.getElementById('h-mid').style.opacity = '1';
+    document.getElementById('h-bot').style.transform = '';
+  }
+});
+
+/* ────────────────────────────────────────
+   TESTIMONIALS NAVIGATION
+──────────────────────────────────────── */
+document.getElementById('test-prev').addEventListener('click', () => {
+  const visibleCount = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+  testIndex = Math.max(0, testIndex - 1);
+  updateTestimonials();
+});
+document.getElementById('test-next').addEventListener('click', () => {
+  const visibleCount = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+  const maxIndex = TESTIMONIALS.length - visibleCount;
+  testIndex = Math.min(maxIndex, testIndex + 1);
+  updateTestimonials();
+});
+
+/* ────────────────────────────────────────
+   COUNTDOWN TIMER
+──────────────────────────────────────── */
+function updateCountdown() {
+  // 8 hours from now
+  const target = new Date().setHours(new Date().getHours() + 8, 0, 0, 0);
+  const diff   = Math.max(0, target - Date.now());
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('promo-hours').textContent = pad(h);
+  document.getElementById('promo-mins').textContent  = pad(m);
+  document.getElementById('promo-secs').textContent  = pad(s);
+}
+
+/* ────────────────────────────────────────
+   NEWSLETTER SUBMIT
+──────────────────────────────────────── */
+document.getElementById('nl-form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('nl-form').style.display = 'none';
+  document.getElementById('nl-success').classList.remove('hidden');
+});
+
+/* ────────────────────────────────────────
+   SCROLL BEHAVIORS
+──────────────────────────────────────── */
+const scrollTopBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  // Sticky header shadow
+  document.getElementById('main-header').classList.toggle('scrolled', y > 10);
+  // Scroll-to-top button
+  if (y > 400) {
+    scrollTopBtn.classList.remove('opacity-0','pointer-events-none');
+  } else {
+    scrollTopBtn.classList.add('opacity-0','pointer-events-none');
+  }
+  // Reveal animations
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+      el.classList.add('visible');
+    }
+  });
+});
+
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ────────────────────────────────────────
+   INIT
+──────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories();
+  renderProductGrid(FEATURED_PRODUCTS, 'featured-grid');
+  renderProductGrid(LATEST_PRODUCTS,   'latest-grid');
+  renderTestimonials();
+  updateCartUI();
+  startHeroAutoplay();
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Trigger initial reveal check
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+        el.classList.add('visible');
+      }
+    });
+  }, 100);
+});
+
+window.addEventListener('resize', () => {
+  renderTestimonials();
+});
+</script>
+</body>
+</html>

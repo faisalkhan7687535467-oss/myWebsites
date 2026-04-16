@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 33% 3%;
+    --foreground: 230 60% 97%;
+    --card: 225 20% 5%;
+    --card-foreground: 230 60% 97%;
+    --popover: 225 20% 5%;
+    --popover-foreground: 230 60% 97%;
+    --primary: 183 100% 50%;
+    --primary-foreground: 225 33% 3%;
+    --secondary: 225 15% 10%;
+    --secondary-foreground: 230 60% 97%;
+    --muted: 225 15% 15%;
+    --muted-foreground: 225 15% 65%;
+    --accent: 183 100% 50%;
+    --accent-foreground: 225 33% 3%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 15% 15%;
+    --input: 225 15% 15%;
+    --ring: 183 100% 50%;
+    --radius: 0.75rem;
+    
+    /* Cyber theme custom properties */
+    --cyber-black: #05060B;
+    --cyber-dark: #0B0E16;
+    --cyber-cyan: #00F0FF;
+    --cyber-cyan-glow: rgba(0, 240, 255, 0.5);
+    --cyber-white: #F4F6FF;
+    --cyber-gray: #A7B0C8;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-cyber-black text-cyber-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  code, pre {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Cyber Grid Background */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .cyber-grid-animated {
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-scroll 20s linear infinite;
+  }
+  
+  @keyframes grid-scroll {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+  }
+  
+  /* Neon Glow Effects */
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3),
+                0 0 40px rgba(0, 240, 255, 0.2),
+                0 0 60px rgba(0, 240, 255, 0.1);
+  }
+  
+  .neon-glow-text {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5),
+                 0 0 20px rgba(0, 240, 255, 0.3),
+                 0 0 30px rgba(0, 240, 255, 0.2);
+  }
+  
+  .neon-border {
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.1),
+                inset 0 0 15px rgba(0, 240, 255, 0.05);
+  }
+  
+  .neon-border-hover:hover {
+    border-color: rgba(0, 240, 255, 0.6);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.2),
+                inset 0 0 20px rgba(0, 240, 255, 0.1);
+  }
+  
+  /* Glass Cards */
+  .glass-card {
+    background: rgba(11, 14, 22, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    border-radius: 16px;
+  }
+  
+  .glass-card-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .glass-card-hover:hover {
+    background: rgba(11, 14, 22, 0.85);
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+    transform: translateY(-4px);
+  }
+  
+  /* Cyber Button */
+  .cyber-button {
+    @apply relative px-8 py-4 font-heading font-semibold text-sm tracking-wider uppercase;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(0, 240, 255, 0.05));
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    color: var(--cyber-cyan);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  
+  .cyber-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .cyber-button:hover::before {
+    left: 100%;
+  }
+  
+  .cyber-button:hover {
+    border-color: rgba(0, 240, 255, 0.8);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .cyber-button-primary {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.9), rgba(0, 200, 220, 0.9));
+    color: var(--cyber-black);
+    border: none;
+  }
+  
+  .cyber-button-primary:hover {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 1), rgba(0, 220, 240, 1));
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+  }
+  
+  /* Scan Line Effect */
+  .scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), transparent);
+    animation: scan-line 3s linear infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  
+  /* Orb Ring Animation */
+  .orb-ring {
+    position: absolute;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 50%;
+  }
+  
+  .orb-ring-dashed {
+    border-style: dashed;
+    animation: dash-rotate 20s linear infinite;
+  }
+  
+  @keyframes dash-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Target Brackets */
+  .target-bracket {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-color: rgba(0, 240, 255, 0.4);
+    pointer-events: none;
+  }
+  
+  .target-bracket-tl {
+    top: -8px;
+    left: -8px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  
+  .target-bracket-tr {
+    top: -8px;
+    right: -8px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+  }
+  
+  .target-bracket-bl {
+    bottom: -8px;
+    left: -8px;
+    border-bottom: 2px solid;
+    border-left: 2px solid;
+  }
+  
+  .target-bracket-br {
+    bottom: -8px;
+    right: -8px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+  
+  /* Section transitions */
+  .section-pinned {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  /* Input glow */
+  .input-glow {
+    @apply bg-cyber-dark/50 border border-cyber-cyan/30 rounded-lg px-4 py-3 text-cyber-white placeholder:text-cyber-gray/50;
+    transition: all 0.3s ease;
+  }
+  
+  .input-glow:focus {
+    outline: none;
+    border-color: rgba(0, 240, 255, 0.7);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.05);
+  }
+  
+  /* Particle background */
+  .particles-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(0, 240, 255, 0.6);
+    border-radius: 50%;
+    animation: float-particle 8s ease-in-out infinite;
+  }
+  
+  @keyframes float-particle {
+    0%, 100% { 
+      transform: translateY(0) translateX(0);
+      opacity: 0.3;
+    }
+    50% { 
+      transform: translateY(-100px) translateX(20px);
+      opacity: 0.8;
+    }
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--cyber-black);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.3);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.5);
+  }
+}
+
+@layer utilities {
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #00F0FF, #00C8D8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-radial-vignette {
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(5, 6, 11, 0.8) 100%);
+  }
+  
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}

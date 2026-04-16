@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Magic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & ROOT VARIABLES
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --void: #02010a;
+  --deep: #07051a;
+  --nebula-purple: #1a0533;
+  --nebula-blue: #030b2e;
+  --star-white: #e8f0ff;
+  --neon-cyan: #00f5ff;
+  --neon-violet: #bf00ff;
+  --neon-rose: #ff006e;
+  --neon-gold: #ffd700;
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.1);
+  --modal-bg: rgba(5,2,20,0.92);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --transition: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--star-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   CUSTOM CURSOR — CODING MAGIC EDITION
+   ============================================================ */
+#cursor-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+#cursor {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 6px #fff, 0 0 16px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+  transition: width .08s, height .08s, background .1s, box-shadow .1s;
+  mix-blend-mode: screen;
+}
+#cursor.clicking {
+  width: 16px; height: 16px;
+  box-shadow: 0 0 20px #fff, 0 0 50px var(--neon-violet), 0 0 100px var(--neon-violet);
+}
+#cursor.hovering {
+  width: 10px; height: 10px;
+  background: var(--neon-violet);
+  box-shadow: 0 0 12px var(--neon-violet), 0 0 40px var(--neon-violet), 0 0 80px var(--neon-violet);
+}
+
+/* Outer magnetic ring */
+#cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(0,245,255,0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%,-50%) rotate(0deg);
+  box-shadow: 0 0 8px rgba(0,245,255,0.3), inset 0 0 8px rgba(0,245,255,0.05);
+}
+#cursor-ring::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%; transform: translateX(-50%);
+  width: 5px; height: 5px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--neon-cyan), 0 0 14px var(--neon-cyan);
+}
+#cursor-ring::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 3px;
+  background: var(--neon-violet);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--neon-violet);
+}
+#cursor-ring.hovering {
+  width: 52px; height: 52px;
+  border-color: rgba(191,0,255,0.8);
+  box-shadow: 0 0 16px rgba(191,0,255,0.4), 0 0 40px rgba(191,0,255,0.15);
+}
+#cursor-ring.clicking {
+  width: 70px; height: 70px;
+  border-color: rgba(255,255,255,0.9);
+  border-width: 2px;
+}
+
+/* Trailing comet tail */
+.cursor-trail {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9996;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: screen;
+  animation: trailFade .5s ease forwards;
+}
+@keyframes trailFade {
+  from { opacity: .7; transform: translate(-50%,-50%) scale(1); }
+  to   { opacity: 0; transform: translate(-50%,-50%) scale(0.1); }
+}
+
+/* Spark burst on click */
+.cursor-spark {
+  position: fixed;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: screen;
+  animation: sparkFly .6s ease forwards;
+}
+@keyframes sparkFly {
+  from { opacity: 1; transform: translate(-50%,-50%) translate(0,0) scale(1); }
+  to   { opacity: 0; transform: translate(-50%,-50%) translate(var(--sx),var(--sy)) scale(0); }
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--void);
+  z-index: 10000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity .8s var(--transition), visibility .8s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-orbit {
+  position: relative;
+  width: 120px; height: 120px;
+}
+.loader-orbit::before {
+  content: '';
+  position: absolute; inset: 0;
+  border: 2px solid transparent;
+  border-top-color: var(--neon-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.loader-orbit::after {
+  content: '';
+  position: absolute; inset: 15px;
+  border: 2px solid transparent;
+  border-bottom-color: var(--neon-violet);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite reverse;
+}
+.loader-core {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 24px; height: 24px;
+  background: radial-gradient(circle, #fff 0%, var(--neon-cyan) 60%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--neon-cyan), 0 0 60px var(--neon-cyan);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.loader-text {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-size: .75rem;
+  letter-spacing: .3em;
+  color: var(--neon-cyan);
+  animation: flicker 2s ease-in-out infinite;
+}
+.loader-bar {
+  margin-top: 20px;
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+  border-radius: 1px;
+  animation: load 2.5s var(--transition) forwards;
+}
+@keyframes load { from { width: 0; } to { width: 100%; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-50%,-50%) scale(1.3); } }
+@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+
+/* ============================================================
+   CANVAS & PARTICLE LAYER
+   ============================================================ */
+#star-canvas {
+  position: fixed; inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   NEBULA BACKGROUND
+   ============================================================ */
+.nebula-bg {
+  position: fixed; inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(100,0,180,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 70%, rgba(0,30,120,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 60% 10%, rgba(180,0,100,0.1) 0%, transparent 70%),
+    linear-gradient(160deg, var(--nebula-purple) 0%, var(--void) 40%, var(--nebula-blue) 100%);
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+@keyframes nebulaDrift {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(20deg); }
+}
+
+/* ============================================================
+   PARALLAX LAYER
+   ============================================================ */
+#parallax-layer {
+  position: fixed; inset: -5%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 40px;
+  background: linear-gradient(180deg, rgba(2,1,10,0.8) 0%, transparent 100%);
+  backdrop-filter: blur(4px);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 20px var(--neon-cyan);
+}
+.nav-logo span { color: var(--neon-violet); }
+.nav-right { display: flex; gap: 12px; align-items: center; }
+.nav-btn {
+  font-family: var(--font-display);
+  font-size: .6rem;
+  letter-spacing: .15em;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--star-white);
+  border-radius: 2px;
+  cursor: none;
+  transition: all .3s;
+  backdrop-filter: blur(8px);
+  text-transform: uppercase;
+}
+.nav-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0,245,255,0.3), inset 0 0 12px rgba(0,245,255,0.05);
+}
+.nav-btn.active {
+  background: rgba(0,245,255,0.1);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0,245,255,0.4);
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .4em;
+  color: var(--neon-violet);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp .8s var(--transition) .3s forwards;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.01em;
+  background: linear-gradient(135deg, #fff 0%, var(--neon-cyan) 40%, var(--neon-violet) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(0,245,255,0.3));
+  opacity: 0;
+  animation: fadeUp .8s var(--transition) .5s forwards;
+}
+.hero-sub {
+  margin-top: 24px;
+  font-size: clamp(.9rem, 2vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(232,240,255,0.6);
+  max-width: 500px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp .8s var(--transition) .7s forwards;
+}
+.hero-cta {
+  margin-top: 48px;
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp .8s var(--transition) .9s forwards;
+}
+.btn-primary {
+  font-family: var(--font-display);
+  font-size: .65rem;
+  letter-spacing: .2em;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  color: #000;
+  border: none;
+  border-radius: 2px;
+  cursor: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--neon-violet), var(--neon-cyan));
+  opacity: 0;
+  transition: opacity .3s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,245,255,0.5); }
+.btn-primary:hover::after { opacity: 1; }
+.btn-secondary {
+  font-family: var(--font-display);
+  font-size: .65rem;
+  letter-spacing: .2em;
+  padding: 14px 32px;
+  border: 1px solid rgba(0,245,255,0.4);
+  background: transparent;
+  color: var(--neon-cyan);
+  border-radius: 2px;
+  cursor: none;
+  text-transform: uppercase;
+  transition: all .3s;
+}
+.btn-secondary:hover {
+  background: rgba(0,245,255,0.08);
+  box-shadow: 0 0 20px rgba(0,245,255,0.2);
+}
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s .3s ease forwards;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(180deg, transparent, var(--neon-cyan));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+.scroll-label {
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .3em;
+  color: rgba(0,245,255,0.5);
+}
+@keyframes scrollLine { 0%,100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.2); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ============================================================
+   CATEGORY FILTERS
+   ============================================================ */
+#categories {
+  position: relative; z-index: 10;
+  display: flex; justify-content: center;
+  gap: 12px; flex-wrap: wrap;
+  padding: 60px 40px 20px;
+}
+.cat-btn {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .2em;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: rgba(255,255,255,0.6);
+  cursor: none;
+  transition: all .3s;
+  backdrop-filter: blur(8px);
+  text-transform: uppercase;
+}
+.cat-btn:hover, .cat-btn.active {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(0,245,255,0.08);
+  box-shadow: 0 0 16px rgba(0,245,255,0.2);
+}
+.cat-btn[data-cat="Technology"] { --cat-color: var(--neon-cyan); }
+.cat-btn[data-cat="Motivation"] { --cat-color: var(--neon-gold); }
+.cat-btn[data-cat="Creativity"] { --cat-color: var(--neon-rose); }
+.cat-btn[data-cat="Future"] { --cat-color: var(--neon-violet); }
+.cat-btn[data-cat="Technology"].active { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 16px rgba(0,245,255,0.3); }
+.cat-btn[data-cat="Motivation"].active { border-color: var(--neon-gold); color: var(--neon-gold); background: rgba(255,215,0,0.08); box-shadow: 0 0 16px rgba(255,215,0,0.3); }
+.cat-btn[data-cat="Creativity"].active { border-color: var(--neon-rose); color: var(--neon-rose); background: rgba(255,0,110,0.08); box-shadow: 0 0 16px rgba(255,0,110,0.3); }
+.cat-btn[data-cat="Future"].active { border-color: var(--neon-violet); color: var(--neon-violet); background: rgba(191,0,255,0.08); box-shadow: 0 0 16px rgba(191,0,255,0.3); }
+
+/* ============================================================
+   STAR CONSTELLATION GRID
+   ============================================================ */
+#cosmos {
+  position: relative; z-index: 10;
+  padding: 40px 40px 120px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.cosmos-title {
+  font-family: var(--font-display);
+  font-size: .65rem;
+  letter-spacing: .4em;
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+}
+.stars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ============================================================
+   STAR CARDS
+   ============================================================ */
+.star-card {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  padding: 28px;
+  cursor: none;
+  overflow: hidden;
+  transition: transform .4s var(--transition), box-shadow .4s var(--transition), border-color .4s;
+  animation: cardAppear .6s var(--transition) both;
+}
+.star-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.06) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.star-card:hover::before { opacity: 1; }
+.star-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 40px var(--star-glow, rgba(0,245,255,0.15));
+  border-color: var(--star-border, rgba(0,245,255,0.4));
+}
+.star-card[data-cat="Technology"] { --star-glow: rgba(0,245,255,0.15); --star-border: rgba(0,245,255,0.4); }
+.star-card[data-cat="Motivation"] { --star-glow: rgba(255,215,0,0.15); --star-border: rgba(255,215,0,0.4); }
+.star-card[data-cat="Creativity"] { --star-glow: rgba(255,0,110,0.15); --star-border: rgba(255,0,110,0.4); }
+.star-card[data-cat="Future"] { --star-glow: rgba(191,0,255,0.15); --star-border: rgba(191,0,255,0.4); }
+
+.star-card.hidden { display: none; }
+@keyframes cardAppear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Video hover overlay */
+.star-video-bg {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity .5s;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.star-card:hover .star-video-bg { opacity: 1; }
+.star-video-bg iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 180%; height: 180%;
+  filter: blur(6px) brightness(0.3);
+  pointer-events: none;
+}
+
+.star-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 0 8px var(--star-border, rgba(0,245,255,0.5)));
+}
+.star-cat {
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--star-border, var(--neon-cyan));
+  margin-bottom: 10px;
+}
+.star-title {
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: var(--star-white);
+}
+.star-teaser {
+  font-size: .8rem;
+  color: rgba(232,240,255,0.5);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.star-explore {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .15em;
+  color: var(--star-border, var(--neon-cyan));
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+  transition: gap .3s;
+}
+.star-card:hover .star-explore { gap: 14px; }
+.star-explore::after {
+  content: '→';
+  font-size: .9rem;
+}
+/* Glow pulse dot */
+.star-dot {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--star-border, var(--neon-cyan));
+  box-shadow: 0 0 8px var(--star-border, var(--neon-cyan)), 0 0 20px var(--star-border, var(--neon-cyan));
+  animation: dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: .6; } }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+#modal-overlay {
+  position: fixed; inset: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(2,1,10,0.7);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all .4s var(--transition);
+}
+#modal-overlay.open { opacity: 1; visibility: visible; }
+#modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+.modal {
+  position: relative;
+  width: 100%; max-width: 720px;
+  background: var(--modal-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transform: scale(0.9) translateY(30px);
+  transition: transform .5s var(--transition);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.3); border-radius: 2px; }
+
+.modal-img {
+  width: 100%; height: 280px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.8);
+  transition: filter .3s;
+}
+.modal-img:hover { filter: brightness(1); }
+.modal-img-placeholder {
+  width: 100%; height: 280px;
+  background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+}
+.modal-video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 45%;
+  overflow: hidden;
+}
+.modal-video-wrap iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+.modal-body { padding: 32px; }
+.modal-cat {
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.modal-quote {
+  border-left: 2px solid var(--neon-cyan);
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  background: rgba(0,245,255,0.04);
+  border-radius: 0 4px 4px 0;
+}
+.modal-quote p {
+  font-size: .95rem;
+  font-style: italic;
+  color: rgba(232,240,255,0.8);
+  line-height: 1.7;
+}
+.modal-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: rgba(232,240,255,0.4);
+  font-style: normal;
+}
+.modal-tip {
+  margin-bottom: 20px;
+}
+.modal-tip-label {
+  font-family: var(--font-display);
+  font-size: .6rem;
+  letter-spacing: .2em;
+  color: var(--neon-violet);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.modal-tip p {
+  font-size: .85rem;
+  color: rgba(232,240,255,0.7);
+  line-height: 1.7;
+}
+.modal-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 24px;
+}
+.modal-tag {
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .1em;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  color: rgba(255,255,255,0.5);
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 1rem;
+  cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .3s;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+.modal-close:hover {
+  border-color: var(--neon-rose);
+  color: var(--neon-rose);
+  box-shadow: 0 0 12px rgba(255,0,110,0.4);
+}
+
+/* ============================================================
+   IMMERSIVE MODE
+   ============================================================ */
+body.immersive #cosmos { max-width: 100%; }
+body.immersive .stars-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+body.immersive nav { background: transparent; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 60px 40px;
+  border-top: 1px solid var(--glass-border);
+  background: linear-gradient(0deg, rgba(2,1,10,0.9), transparent);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: .75rem;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,0.2);
+  margin-bottom: 12px;
+}
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  color: rgba(255,255,255,0.15);
+  letter-spacing: .1em;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.2); }
+
+/* ============================================================
+   NAV EXTENDED
+   ============================================================ */
+nav {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.nav-center {
+  display: flex; gap: 28px;
+  align-items: center;
+}
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .12em;
+  color: rgba(232,240,255,0.5);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s;
+  position: relative;
+  cursor: none;
+}
+.nav-link::after {
+  content: '';
+  position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 1px;
+  background: var(--neon-cyan);
+  transition: width .3s;
+}
+.nav-link:hover { color: var(--neon-cyan); }
+.nav-link:hover::after { width: 100%; }
+.nav-btn-cta {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet)) !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+  border: none !important;
+}
+.nav-hamburger {
+  display: none;
+  background: none; border: 1px solid var(--glass-border);
+  color: var(--star-white); font-size: 1.1rem;
+  padding: 6px 12px; border-radius: 2px;
+  cursor: none;
+}
+.nav-mobile {
+  display: none;
+  position: fixed; top: 64px; left: 0; right: 0;
+  background: rgba(2,1,10,0.97);
+  backdrop-filter: blur(20px);
+  padding: 20px 24px;
+  z-index: 99;
+  flex-direction: column; gap: 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile-link {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .2em;
+  color: rgba(232,240,255,0.6);
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--glass-border);
+  transition: color .2s;
+  cursor: none;
+}
+.nav-mobile-link:hover { color: var(--neon-cyan); }
+
+/* ============================================================
+   SECTION SHARED STYLES
+   ============================================================ */
+section {
+  position: relative;
+  z-index: 10;
+}
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .4em;
+  color: var(--neon-cyan);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--star-white);
+}
+.section-sub {
+  font-size: 1rem;
+  color: rgba(232,240,255,0.55);
+  max-width: 580px;
+  line-height: 1.8;
+  margin-bottom: 60px;
+}
+.glow-text {
+  background: linear-gradient(135deg, var(--neon-violet), var(--neon-rose));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(191,0,255,0.4));
+}
+.glow-text.cyan {
+  background: linear-gradient(135deg, var(--neon-cyan), #00a8ff);
+  filter: drop-shadow(0 0 20px rgba(0,245,255,0.4));
+}
+.glow-text.violet {
+  background: linear-gradient(135deg, var(--neon-violet), var(--neon-cyan));
+  filter: drop-shadow(0 0 20px rgba(191,0,255,0.4));
+}
+.glow-text.rose {
+  background: linear-gradient(135deg, var(--neon-rose), var(--neon-gold));
+  filter: drop-shadow(0 0 20px rgba(255,0,110,0.4));
+}
+
+/* Reveal animation base */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .7s var(--transition), transform .7s var(--transition);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Section dividers */
+#about, #team, #contact { background: linear-gradient(180deg, transparent 0%, rgba(26,5,51,0.15) 50%, transparent 100%); }
+#products, #pricing { background: linear-gradient(180deg, transparent 0%, rgba(3,11,46,0.2) 50%, transparent 100%); }
+#testimonials { background: linear-gradient(180deg, transparent 0%, rgba(15,3,30,0.2) 50%, transparent 100%); }
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.about-img-wrap {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.about-img {
+  width: 100%; height: 420px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  border: 1px solid var(--glass-border);
+  transition: transform .5s var(--transition);
+}
+.about-img-wrap:hover .about-img { transform: scale(1.03); }
+.about-img-badge {
+  position: absolute;
+  bottom: 20px; left: 20px;
+  font-family: var(--font-display);
+  font-size: .6rem;
+  letter-spacing: .2em;
+  padding: 8px 16px;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.stat-item {
+  background: var(--glass-bg);
+  padding: 24px 20px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .2em;
+  color: rgba(232,240,255,0.4);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.about-pillars { display: flex; flex-direction: column; gap: 20px; }
+.pillar {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  transition: border-color .3s, box-shadow .3s;
+}
+.pillar:hover {
+  border-color: rgba(0,245,255,0.3);
+  box-shadow: 0 0 20px rgba(0,245,255,0.06);
+}
+.pillar-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: .7rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--star-white);
+  letter-spacing: .05em;
+}
+.pillar-desc { font-size: .78rem; color: rgba(232,240,255,0.5); line-height: 1.6; }
+
+/* ============================================================
+   PRODUCTS SECTION
+   ============================================================ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.product-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform .4s var(--transition), box-shadow .4s, border-color .4s;
+  cursor: none;
+}
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,245,255,0.08);
+  border-color: rgba(0,245,255,0.3);
+}
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+}
+.product-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s var(--transition);
+  filter: brightness(0.8) saturate(0.9);
+}
+.product-card:hover .product-img { transform: scale(1.08); filter: brightness(0.9) saturate(1.1); }
+.product-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-family: var(--font-display);
+  font-size: .5rem;
+  letter-spacing: .15em;
+  padding: 5px 10px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  color: #000;
+  font-weight: 700;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.product-badge.new {
+  background: linear-gradient(135deg, var(--neon-rose), var(--neon-gold));
+}
+.product-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity .3s;
+  backdrop-filter: blur(4px);
+}
+.product-card:hover .product-overlay { opacity: 1; }
+.product-cta-btn {
+  font-family: var(--font-display);
+  font-size: .65rem;
+  letter-spacing: .15em;
+  padding: 10px 20px;
+  border: 1px solid var(--neon-cyan);
+  background: rgba(0,245,255,0.1);
+  color: var(--neon-cyan);
+  border-radius: 2px;
+  cursor: none;
+  text-transform: uppercase;
+  transition: all .2s;
+}
+.product-cta-btn:hover { background: rgba(0,245,255,0.2); }
+.product-body { padding: 20px; }
+.product-cat {
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.product-cat.cyan { color: var(--neon-cyan); }
+.product-cat.violet { color: var(--neon-violet); }
+.product-cat.rose { color: var(--neon-rose); }
+.product-cat.gold { color: var(--neon-gold); }
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--star-white);
+}
+.product-desc { font-size: .78rem; color: rgba(232,240,255,0.5); line-height: 1.6; margin-bottom: 14px; }
+.product-features {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 14px;
+}
+.product-features span {
+  font-family: var(--font-mono);
+  font-size: .5rem;
+  letter-spacing: .1em;
+  padding: 3px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  color: rgba(232,240,255,0.4);
+}
+.product-price {
+  font-family: var(--font-display);
+  font-size: .7rem;
+  color: rgba(232,240,255,0.4);
+}
+.product-price strong { color: var(--neon-cyan); font-size: .95rem; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testi-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  padding: 28px;
+  transition: transform .3s, box-shadow .3s;
+}
+.testi-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.featured-testi {
+  border-color: rgba(191,0,255,0.4);
+  background: rgba(191,0,255,0.04);
+  box-shadow: 0 0 30px rgba(191,0,255,0.08);
+}
+.testi-stars { color: var(--neon-gold); font-size: .85rem; margin-bottom: 16px; letter-spacing: .1em; }
+.testi-text { font-size: .82rem; color: rgba(232,240,255,0.7); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; gap: 12px; align-items: center; }
+.testi-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--glass-border); }
+.testi-name { font-family: var(--font-display); font-size: .65rem; font-weight: 700; color: var(--star-white); margin-bottom: 2px; }
+.testi-role { font-family: var(--font-mono); font-size: .5rem; letter-spacing: .1em; color: rgba(232,240,255,0.35); }
+
+/* ============================================================
+   PRICING SECTION
+   ============================================================ */
+.pricing-toggle-wrap {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 48px;
+}
+.toggle-label { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em; color: rgba(232,240,255,0.5); }
+.pricing-toggle {
+  width: 48px; height: 26px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 13px;
+  position: relative;
+  cursor: none;
+  transition: background .3s;
+}
+.pricing-toggle.on { background: rgba(0,245,255,0.15); border-color: var(--neon-cyan); }
+.toggle-knob {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  background: rgba(232,240,255,0.6);
+  border-radius: 50%;
+  transition: transform .3s var(--transition), background .3s;
+}
+.pricing-toggle.on .toggle-knob { transform: translateX(22px); background: var(--neon-cyan); }
+.save-badge {
+  font-family: var(--font-display);
+  font-size: .5rem;
+  padding: 2px 8px;
+  background: rgba(0,245,255,0.15);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 10px;
+  color: var(--neon-cyan);
+  margin-left: 6px;
+  font-style: normal;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.pricing-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  padding: 32px 28px;
+  display: flex; flex-direction: column;
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+}
+.pricing-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,0.4); }
+.featured-plan {
+  border-color: rgba(0,245,255,0.5);
+  background: rgba(0,245,255,0.04);
+  box-shadow: 0 0 40px rgba(0,245,255,0.08);
+  transform: scale(1.03);
+}
+.featured-plan:hover { transform: scale(1.03) translateY(-8px); }
+.plan-popular {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: .5rem; letter-spacing: .2em;
+  padding: 4px 16px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  color: #000; font-weight: 700;
+  border-radius: 10px; white-space: nowrap;
+  text-transform: uppercase;
+}
+.plan-name { font-family: var(--font-display); font-size: .65rem; letter-spacing: .25em; color: rgba(232,240,255,0.4); text-transform: uppercase; margin-bottom: 16px; }
+.plan-price { display: flex; align-items: baseline; gap: 2px; margin-bottom: 8px; }
+.price-currency { font-family: var(--font-display); font-size: 1.2rem; color: rgba(232,240,255,0.5); align-self: flex-start; margin-top: 6px; }
+.price-val { font-family: var(--font-display); font-size: 3rem; font-weight: 900; color: var(--star-white); line-height: 1; }
+.price-period { font-family: var(--font-mono); font-size: .6rem; color: rgba(232,240,255,0.3); margin-left: 4px; }
+.plan-desc { font-size: .78rem; color: rgba(232,240,255,0.4); line-height: 1.6; margin-bottom: 24px; }
+.plan-features { list-style: none; margin-bottom: 28px; flex: 1; }
+.plan-features li { font-size: .78rem; color: rgba(232,240,255,0.6); padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.plan-features li.dimmed { color: rgba(232,240,255,0.2); }
+.plan-btn {
+  font-family: var(--font-display);
+  font-size: .6rem;
+  letter-spacing: .15em;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: rgba(232,240,255,0.6);
+  border-radius: 3px;
+  cursor: none;
+  text-transform: uppercase;
+  transition: all .3s;
+  text-align: center;
+}
+.plan-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.featured-plan-btn {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  color: #000 !important; border: none !important; font-weight: 700;
+}
+.featured-plan-btn:hover { opacity: .9; transform: scale(1.02); }
+
+/* ============================================================
+   TEAM SECTION
+   ============================================================ */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.team-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  padding: 24px 20px;
+  text-align: center;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  cursor: none;
+}
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  border-color: rgba(191,0,255,0.3);
+}
+.team-img-wrap {
+  position: relative;
+  width: 90px; height: 90px;
+  margin: 0 auto 16px;
+}
+.team-img {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--glass-border);
+  transition: border-color .3s;
+}
+.team-card:hover .team-img { border-color: var(--neon-violet); box-shadow: 0 0 20px rgba(191,0,255,0.3); }
+.team-social {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  opacity: 0;
+  transition: opacity .3s;
+  backdrop-filter: blur(4px);
+}
+.team-card:hover .team-social { opacity: 1; }
+.team-social span { font-size: .55rem; color: var(--neon-cyan); cursor: none; transition: color .2s; }
+.team-social span:hover { color: var(--neon-violet); }
+.team-name { font-family: var(--font-display); font-size: .75rem; font-weight: 700; margin-bottom: 4px; color: var(--star-white); }
+.team-role { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .1em; color: var(--neon-cyan); margin-bottom: 10px; text-transform: uppercase; }
+.team-bio { font-size: .72rem; color: rgba(232,240,255,0.45); line-height: 1.6; }
+
+/* ============================================================
+   CONTACT / CTA SECTION
+   ============================================================ */
+.contact-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+.contact-glow {
+  position: absolute;
+  width: 600px; height: 300px;
+  top: -100px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(191,0,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-form { text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-family: var(--font-mono); font-size: .55rem; letter-spacing: .2em; color: rgba(232,240,255,0.4); margin-bottom: 8px; text-transform: uppercase; }
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--star-white);
+  font-family: var(--font-body);
+  font-size: .85rem;
+  padding: 12px 16px;
+  border-radius: 3px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(0,245,255,0.12); }
+.form-input::placeholder { color: rgba(232,240,255,0.2); }
+.form-select { appearance: none; cursor: none; }
+.form-textarea { height: 110px; resize: vertical; }
+.form-submit { width: 100%; margin-top: 8px; padding: 16px; font-size: .7rem; letter-spacing: .2em; cursor: none; }
+.form-success { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px; }
+.form-success.hidden { display: none; }
+.form-success-icon { font-size: 2.5rem; color: var(--neon-cyan); animation: pulse 1.5s ease infinite; }
+.form-success-msg { font-family: var(--font-display); font-size: .75rem; letter-spacing: .1em; color: var(--neon-cyan); }
+.contact-info-row { display: flex; justify-content: center; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
+.contact-info-item { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .6rem; color: rgba(232,240,255,0.35); letter-spacing: .08em; }
+.contact-info-icon { font-size: 1rem; }
+
+/* ============================================================
+   FOOTER EXTENDED
+   ============================================================ */
+footer {
+  position: relative; z-index: 10;
+  border-top: 1px solid var(--glass-border);
+  background: linear-gradient(0deg, rgba(2,1,10,1) 0%, rgba(2,1,10,0.5) 100%);
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 60px 40px 30px; }
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.footer-logo-large {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  color: var(--star-white);
+  margin-bottom: 12px;
+}
+.footer-logo-large span { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
+.footer-brand-desc { font-size: .78rem; color: rgba(232,240,255,0.35); line-height: 1.7; margin-bottom: 20px; }
+.footer-socials { display: flex; gap: 8px; }
+.social-btn {
+  width: 34px; height: 34px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .65rem;
+  color: rgba(232,240,255,0.4);
+  text-decoration: none;
+  transition: all .2s;
+  cursor: none;
+}
+.social-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0,245,255,0.2); }
+.footer-col-title { font-family: var(--font-display); font-size: .55rem; letter-spacing: .25em; color: rgba(232,240,255,0.3); text-transform: uppercase; margin-bottom: 16px; }
+.footer-link { display: block; font-size: .75rem; color: rgba(232,240,255,0.4); text-decoration: none; margin-bottom: 10px; transition: color .2s; cursor: none; }
+.footer-link:hover { color: var(--neon-cyan); }
+.footer-newsletter-desc { font-size: .72rem; color: rgba(232,240,255,0.35); line-height: 1.6; margin-bottom: 14px; }
+.newsletter-row { display: flex; gap: 0; }
+.newsletter-input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-right: none;
+  color: var(--star-white);
+  font-size: .75rem;
+  padding: 10px 14px;
+  border-radius: 3px 0 0 3px;
+  outline: none;
+  transition: border-color .2s;
+}
+.newsletter-input:focus { border-color: var(--neon-cyan); }
+.newsletter-input::placeholder { color: rgba(232,240,255,0.2); }
+.newsletter-btn {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+  border: none;
+  color: #000;
+  font-weight: 700;
+  font-size: .9rem;
+  border-radius: 0 3px 3px 0;
+  cursor: none;
+  transition: opacity .2s;
+}
+.newsletter-btn:hover { opacity: .85; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-border);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .1em; color: rgba(232,240,255,0.2); }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .08em; color: rgba(232,240,255,0.2); text-decoration: none; cursor: none; transition: color .2s; }
+.footer-legal a:hover { color: var(--neon-cyan); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-newsletter { grid-column: span 3; }
+  .nav-center { display: none; }
+  .nav-hamburger { display: block; }
+}
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-logo { font-size: .8rem; }
+  .section-wrap { padding: 70px 20px; }
+  #categories { padding: 40px 20px 10px; }
+  #cosmos { padding: 20px 20px 80px; }
+  .stars-grid { grid-template-columns: 1fr; }
+  .modal-body { padding: 20px; }
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .featured-plan { transform: scale(1); }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-newsletter { grid-column: span 2; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-info-row { flex-direction: column; gap: 16px; align-items: center; }
+  .nav-btn-cta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Loading screen -->
+<div id="loader">
+  <div class="loader-orbit">
+    <div class="loader-core"></div>
+  </div>
+  <div class="loader-text">Calibrating Cosmos…</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Nebula background -->
+<div class="nebula-bg"></div>
+
+<!-- Canvas for particles -->
+<canvas id="star-canvas"></canvas>
+
+<!-- Parallax layer -->
+<div id="parallax-layer"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">CODING<span>MAGIC</span></div>
+  <div class="nav-center">
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#products">Products</a>
+    <a class="nav-link" href="#cosmos">Inspiration</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="#team">Team</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" id="explore-toggle">⊹ Explore Mode</button>
+    <button class="nav-btn nav-btn-cta">Get Started →</button>
+  </div>
+  <button class="nav-hamburger" id="nav-hamburger">☰</button>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a class="nav-mobile-link" href="#about">About</a>
+  <a class="nav-mobile-link" href="#products">Products</a>
+  <a class="nav-mobile-link" href="#cosmos">Inspiration</a>
+  <a class="nav-mobile-link" href="#pricing">Pricing</a>
+  <a class="nav-mobile-link" href="#team">Team</a>
+  <a class="nav-mobile-link" href="#contact">Contact</a>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-eyebrow">// Infinite Universe of Ideas //</div>
+  <h1 class="hero-title">COSMIC<br>INSPIRATION</h1>
+  <p class="hero-sub">Navigate the galaxy of knowledge. Each star holds a secret—click to illuminate your path through technology, creativity, and beyond.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('cosmos').scrollIntoView({behavior:'smooth'})">
+      Begin Exploration
+    </button>
+    <button class="btn-secondary" onclick="document.getElementById('cosmos').scrollIntoView({behavior:'smooth'})">
+      View Constellations
+    </button>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-label">Scroll</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Category Filters -->
+<div id="categories">
+  <button class="cat-btn active" data-cat="All">◈ All</button>
+  <button class="cat-btn" data-cat="Technology">⟨/⟩ Technology</button>
+  <button class="cat-btn" data-cat="Motivation">✦ Motivation</button>
+  <button class="cat-btn" data-cat="Creativity">◐ Creativity</button>
+  <button class="cat-btn" data-cat="Future">⌬ Future</button>
+</div>
+
+<!-- Stars Grid -->
+<section id="cosmos">
+  <div class="cosmos-title">— Constellation Map —</div>
+  <div class="stars-grid" id="stars-grid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="modal-overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-media"></div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modal-cat"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-quote" id="modal-quote-wrap">
+        <p id="modal-quote"></p>
+        <cite id="modal-cite"></cite>
+      </div>
+      <div class="modal-tip">
+        <div class="modal-tip-label">// Cosmic Insight</div>
+        <p id="modal-tip"></p>
+      </div>
+      <div class="modal-tags" id="modal-tags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT SECTION
+     ============================================================ -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-label">// About Us</div>
+    <h2 class="section-title">We Turn Code Into <span class="glow-text">Magic</span></h2>
+    <p class="section-sub">Coding Magic is a next-generation platform where developers, designers, and visionaries converge to build the impossible. We provide tools, courses, and community for people who believe technology is the most powerful creative medium ever invented.</p>
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=700&q=80&auto=format&fit=crop" alt="Team working" class="about-img" loading="lazy">
+        <div class="about-img-badge">Est. 2024</div>
+      </div>
+      <div class="about-content">
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-count="48000">0</div>
+            <div class="stat-label">Developers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="320">0</div>
+            <div class="stat-label">Courses</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="99">0</div>
+            <div class="stat-label">% Uptime</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="150">0</div>
+            <div class="stat-label">Countries</div>
+          </div>
+        </div>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">⚡</div>
+            <div>
+              <div class="pillar-title">Lightning Fast</div>
+              <div class="pillar-desc">Build and deploy projects at the speed of thought with our optimized toolchain.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🛡️</div>
+            <div>
+              <div class="pillar-title">Enterprise Secure</div>
+              <div class="pillar-desc">Bank-grade security with end-to-end encryption and SOC2 compliance.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌐</div>
+            <div>
+              <div class="pillar-title">Global Community</div>
+              <div class="pillar-desc">Connect with 48K+ developers across 150 countries in real-time collaboration.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUCTS SECTION
+     ============================================================ -->
+<section id="products">
+  <div class="section-wrap">
+    <div class="section-label">// Our Products</div>
+    <h2 class="section-title">The Complete <span class="glow-text cyan">Dev Arsenal</span></h2>
+    <p class="section-sub">Everything you need to go from idea to deployed product — beautifully integrated and powerfully simple.</p>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&auto=format&fit=crop" alt="Code Editor" class="product-img" loading="lazy">
+          <div class="product-badge">Most Popular</div>
+          <div class="product-overlay">
+            <button class="product-cta-btn">Learn More →</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-cat cyan">IDE & Editor</div>
+          <h3 class="product-name">MagicIDE Pro</h3>
+          <p class="product-desc">A cloud-native code editor with AI pair programming, real-time collaboration, and one-click deployment to any cloud provider.</p>
+          <div class="product-features">
+            <span>AI Autocomplete</span><span>Live Share</span><span>Git Built-in</span>
+          </div>
+          <div class="product-price">From <strong>$9</strong>/mo</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80&auto=format&fit=crop" alt="Mobile App Development" class="product-img" loading="lazy">
+          <div class="product-overlay">
+            <button class="product-cta-btn">Learn More →</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-cat violet">Mobile SDK</div>
+          <h3 class="product-name">SparkMobile</h3>
+          <p class="product-desc">Build pixel-perfect cross-platform mobile apps with our drag-and-drop builder and export clean React Native or Flutter code.</p>
+          <div class="product-features">
+            <span>iOS & Android</span><span>Code Export</span><span>Push Notify</span>
+          </div>
+          <div class="product-price">From <strong>$19</strong>/mo</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=600&q=80&auto=format&fit=crop" alt="API Platform" class="product-img" loading="lazy">
+          <div class="product-overlay">
+            <button class="product-cta-btn">Learn More →</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-cat rose">API Platform</div>
+          <h3 class="product-name">NexusAPI</h3>
+          <p class="product-desc">Design, mock, test, and document REST & GraphQL APIs in one place. Auto-generate SDKs in 12+ languages with a single click.</p>
+          <div class="product-features">
+            <span>REST & GraphQL</span><span>SDK Gen</span><span>Auto Docs</span>
+          </div>
+          <div class="product-price">From <strong>$14</strong>/mo</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format&fit=crop" alt="Analytics Dashboard" class="product-img" loading="lazy">
+          <div class="product-overlay">
+            <button class="product-cta-btn">Learn More →</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-cat gold">Analytics</div>
+          <h3 class="product-name">DataPulse</h3>
+          <p class="product-desc">Real-time analytics and observability for your apps. Catch errors before users do, track performance metrics, and visualize user journeys.</p>
+          <div class="product-features">
+            <span>Real-time</span><span>Error Track</span><span>Heatmaps</span>
+          </div>
+          <div class="product-price">From <strong>$12</strong>/mo</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80&auto=format&fit=crop" alt="AI Tools" class="product-img" loading="lazy">
+          <div class="product-badge new">New</div>
+          <div class="product-overlay">
+            <button class="product-cta-btn">Learn More →</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-cat cyan">AI Suite</div>
+          <h3 class="product-name">CortexAI</h3>
+          <p class="product-desc">Embed AI into any app with our plug-and-play models. Fine-tune on your data, run inferences at scale, and integrate in minutes.</p>
+          <div class="product-features">
+            <span>Fine-tuning</span><span>Edge Deploy</span><span>Custom Models</span>
+          </div>
+          <div class="product-price">From <strong>$29</strong>/mo</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format&fit=crop" alt="Learning Platform" class="product-img" loading="lazy">
+          <div class="product-overlay">
+            <button class="product-cta-btn">Learn More →</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-cat violet">Learning</div>
+          <h3 class="product-name">LearnLab</h3>
+          <p class="product-desc">Interactive coding courses with live playgrounds, AI tutoring, and certification paths. Go from beginner to senior in record time.</p>
+          <div class="product-features">
+            <span>320+ Courses</span><span>AI Tutor</span><span>Certifications</span>
+          </div>
+          <div class="product-price">From <strong>$7</strong>/mo</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="section-wrap">
+    <div class="section-label">// What Devs Say</div>
+    <h2 class="section-title">Loved by <span class="glow-text violet">48,000+</span> Builders</h2>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"MagicIDE completely replaced VS Code for me. The AI autocomplete is so good it finishes my thoughts. Deployment went from 40 mins to literally 2 clicks."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop&face" alt="Alex" class="testi-avatar" loading="lazy">
+          <div>
+            <div class="testi-name">Alex Chen</div>
+            <div class="testi-role">Senior Engineer @ Stripe</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card featured-testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Our startup shipped 3x faster after switching to the Coding Magic stack. NexusAPI alone saved us 6 weeks of backend work. Absolute game changer for small teams."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop&face" alt="Sarah" class="testi-avatar" loading="lazy">
+          <div>
+            <div class="testi-name">Sarah Williams</div>
+            <div class="testi-role">CTO @ Launchpad.io</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"LearnLab's AI tutor is better than most human mentors I've had. It knows exactly where I'm stuck and explains things in the way my brain actually works."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop&face" alt="Marcus" class="testi-avatar" loading="lazy">
+          <div>
+            <div class="testi-name">Marcus Johnson</div>
+            <div class="testi-role">Self-taught Dev → Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING SECTION
+     ============================================================ -->
+<section id="pricing">
+  <div class="section-wrap">
+    <div class="section-label">// Pricing</div>
+    <h2 class="section-title">Simple, <span class="glow-text rose">Transparent</span> Pricing</h2>
+    <p class="section-sub">No hidden fees. No lock-in. Cancel any time. All plans include a 14-day free trial.</p>
+    <div class="pricing-toggle-wrap">
+      <span class="toggle-label">Monthly</span>
+      <div class="pricing-toggle" id="pricing-toggle"><div class="toggle-knob"></div></div>
+      <span class="toggle-label">Yearly <em class="save-badge">Save 30%</em></span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><span class="price-currency">$</span><span class="price-val" data-monthly="9" data-yearly="6">9</span><span class="price-period">/mo</span></div>
+        <div class="plan-desc">Perfect for solo developers and side projects.</div>
+        <ul class="plan-features">
+          <li>✓ MagicIDE Basic</li>
+          <li>✓ 5 Projects</li>
+          <li>✓ 10GB Storage</li>
+          <li>✓ LearnLab Access</li>
+          <li>✓ Community Support</li>
+          <li class="dimmed">✗ AI Pair Programming</li>
+          <li class="dimmed">✗ Team Collaboration</li>
+        </ul>
+        <button class="plan-btn">Start Free Trial</button>
+      </div>
+      <div class="pricing-card featured-plan">
+        <div class="plan-popular">Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><span class="price-currency">$</span><span class="price-val" data-monthly="29" data-yearly="20">29</span><span class="price-period">/mo</span></div>
+        <div class="plan-desc">For professional developers shipping production apps.</div>
+        <ul class="plan-features">
+          <li>✓ MagicIDE Pro + AI</li>
+          <li>✓ Unlimited Projects</li>
+          <li>✓ 100GB Storage</li>
+          <li>✓ All Products Access</li>
+          <li>✓ Priority Support</li>
+          <li>✓ AI Pair Programming</li>
+          <li class="dimmed">✗ Custom Domain SSL</li>
+        </ul>
+        <button class="plan-btn featured-plan-btn">Start Free Trial</button>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price"><span class="price-currency">$</span><span class="price-val" data-monthly="99" data-yearly="69">99</span><span class="price-period">/mo</span></div>
+        <div class="plan-desc">For teams and organizations building at scale.</div>
+        <ul class="plan-features">
+          <li>✓ Everything in Pro</li>
+          <li>✓ Unlimited Team Seats</li>
+          <li>✓ 1TB Storage</li>
+          <li>✓ Custom Domain SSL</li>
+          <li>✓ SLA Guarantee</li>
+          <li>✓ Dedicated Manager</li>
+          <li>✓ On-premise Option</li>
+        </ul>
+        <button class="plan-btn">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TEAM SECTION
+     ============================================================ -->
+<section id="team">
+  <div class="section-wrap">
+    <div class="section-label">// The Team</div>
+    <h2 class="section-title">Built by <span class="glow-text cyan">Obsessive</span> Creators</h2>
+    <p class="section-sub">A team of ex-Google, ex-NASA, and indie dev veterans who got tired of bad tools and decided to build the ones we always wanted.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80&auto=format&fit=crop&face" alt="CEO" class="team-img" loading="lazy">
+          <div class="team-social">
+            <span>𝕏</span><span>in</span><span>gh</span>
+          </div>
+        </div>
+        <div class="team-name">Jordan Blake</div>
+        <div class="team-role">CEO & Co-Founder</div>
+        <div class="team-bio">Ex-Google X. Led teams that shipped products to 1B+ users. Obsessed with developer experience.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80&auto=format&fit=crop&face" alt="CTO" class="team-img" loading="lazy">
+          <div class="team-social">
+            <span>𝕏</span><span>in</span><span>gh</span>
+          </div>
+        </div>
+        <div class="team-name">Priya Sharma</div>
+        <div class="team-role">CTO & Co-Founder</div>
+        <div class="team-bio">PhD in Distributed Systems. Built NASA's Mars Rover telemetry stack. Open-source contributor since age 14.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80&auto=format&fit=crop&face" alt="Design Lead" class="team-img" loading="lazy">
+          <div class="team-social">
+            <span>𝕏</span><span>in</span><span>gh</span>
+          </div>
+        </div>
+        <div class="team-name">Marcus Reeves</div>
+        <div class="team-role">Head of Design</div>
+        <div class="team-bio">Former design lead at Figma and Linear. Believes every pixel is a promise to the user.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80&auto=format&fit=crop&face" alt="AI Lead" class="team-img" loading="lazy">
+          <div class="team-social">
+            <span>𝕏</span><span>in</span><span>gh</span>
+          </div>
+        </div>
+        <div class="team-name">Aiko Tanaka</div>
+        <div class="team-role">Head of AI</div>
+        <div class="team-bio">ML research at DeepMind. Specializes in LLM fine-tuning and making AI actually useful for real developers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT / CTA SECTION
+     ============================================================ -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-inner">
+      <div class="contact-glow"></div>
+      <div class="section-label">// Get In Touch</div>
+      <h2 class="section-title" style="margin-bottom:16px;">Ready to Cast the <span class="glow-text">Spell?</span></h2>
+      <p class="section-sub" style="margin-bottom:48px;">Join 48,000+ developers already building the future. Start free, no credit card needed.</p>
+      <form class="contact-form" onsubmit="handleFormSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="e.g. Jane Smith" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">What are you building?</label>
+          <select class="form-input form-select">
+            <option>Web Application</option>
+            <option>Mobile App</option>
+            <option>AI / ML Project</option>
+            <option>API / Backend</option>
+            <option>Learning to Code</option>
+            <option>Something Wild</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message (optional)</label>
+          <textarea class="form-input form-textarea" placeholder="Tell us about your project…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary form-submit">Launch My Journey ✦</button>
+      </form>
+      <div id="form-success" class="form-success hidden">
+        <div class="form-success-icon">✦</div>
+        <div class="form-success-msg">Message received! We'll reply within 24 hours.</div>
+      </div>
+      <div class="contact-info-row">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📧</div>
+          <div>hello@codingmagic.dev</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">💬</div>
+          <div>discord.gg/codingmagic</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🌍</div>
+          <div>Remote-first • Global</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-large">CODING<span>MAGIC</span></div>
+        <p class="footer-brand-desc">Building the tools that build the future. Join the community of developers who refuse to settle for ordinary.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">gh</a>
+          <a class="social-btn" href="#">yt</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-col-title">Products</div>
+        <a class="footer-link" href="#">MagicIDE Pro</a>
+        <a class="footer-link" href="#">SparkMobile</a>
+        <a class="footer-link" href="#">NexusAPI</a>
+        <a class="footer-link" href="#">DataPulse</a>
+        <a class="footer-link" href="#">CortexAI</a>
+        <a class="footer-link" href="#">LearnLab</a>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-col-title">Company</div>
+        <a class="footer-link" href="#">About Us</a>
+        <a class="footer-link" href="#">Careers</a>
+        <a class="footer-link" href="#">Blog</a>
+        <a class="footer-link" href="#">Press Kit</a>
+        <a class="footer-link" href="#">Partners</a>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-col-title">Resources</div>
+        <a class="footer-link" href="#">Documentation</a>
+        <a class="footer-link" href="#">API Reference</a>
+        <a class="footer-link" href="#">Changelog</a>
+        <a class="footer-link" href="#">Status</a>
+        <a class="footer-link" href="#">Community</a>
+      </div>
+      <div class="footer-newsletter">
+        <div class="footer-col-title">Stay in the Loop</div>
+        <p class="footer-newsletter-desc">Get weekly dev tips and product updates.</p>
+        <div class="newsletter-row">
+          <input type="email" class="newsletter-input" placeholder="your@email.com">
+          <button class="newsletter-btn">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Coding Magic. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA — Stars / Cards
+   ============================================================ */
+const STARS = [
+  {
+    id: 1, cat: "Technology", icon: "⟨/⟩",
+    title: "The Art of Clean Code",
+    teaser: "Code is read far more often than it's written. Clarity is power.",
+    quote: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+    cite: "— Martin Fowler",
+    tip: "Use meaningful variable names, keep functions small (ideally under 20 lines), and follow the Single Responsibility Principle. Your future self will thank you.",
+    tags: ["#CleanCode", "#BestPractices", "#SoftwareCraft"],
+    imgId: "photo-1461749280684-dccba630e2f6",
+    videoId: "Lkk2JoqiTAQ",
+    hasVideo: true
+  },
+  {
+    id: 2, cat: "Motivation", icon: "✦",
+    title: "Embrace the Unknown",
+    teaser: "Every master was once a disaster. Growth begins at the edge of comfort.",
+    quote: "You don't have to be great to start, but you have to start to be great.",
+    cite: "— Zig Ziglar",
+    tip: "Spend 20 minutes daily on something slightly above your current skill level. The discomfort you feel is your brain rewiring — that's growth.",
+    tags: ["#Mindset", "#Growth", "#Resilience"],
+    imgId: "photo-1517960413843-0aee8e2b3285",
+    videoId: "mgmVOuLgFB0",
+    hasVideo: true
+  },
+  {
+    id: 3, cat: "Creativity", icon: "◐",
+    title: "Design Thinking Unleashed",
+    teaser: "The best solutions emerge when empathy meets imagination meets feasibility.",
+    quote: "Creativity is intelligence having fun.",
+    cite: "— Albert Einstein",
+    tip: "Start with 'How Might We' questions. They reframe problems as opportunities and unlock lateral thinking. Write 10 bad ideas first — the 11th is often brilliant.",
+    tags: ["#DesignThinking", "#UX", "#Innovation"],
+    imgId: "photo-1558618666-fcd25c85cd64",
+    videoId: "0V5eLjRnCcs",
+    hasVideo: true
+  },
+  {
+    id: 4, cat: "Future", icon: "⌬",
+    title: "Artificial General Intelligence",
+    teaser: "The transition from narrow AI to AGI may be the most consequential leap in human history.",
+    quote: "AI is probably the most important thing humanity has ever worked on.",
+    cite: "— Sundar Pichai",
+    tip: "AGI systems will require not just compute but alignment — ensuring AI goals match human values. Study ethics alongside engineering to be future-ready.",
+    tags: ["#AGI", "#MachineLearning", "#FutureTech"],
+    imgId: "photo-1635070041078-e363dbe005cb",
+    videoId: "7Pq-S557XQU",
+    hasVideo: true
+  },
+  {
+    id: 5, cat: "Technology", icon: "⟨/⟩",
+    title: "Quantum Computing Horizons",
+    teaser: "Superposition and entanglement are not just physics — they're the future of computation.",
+    quote: "Quantum computers will be able to solve problems that would take classical computers longer than the age of the universe.",
+    cite: "— Michio Kaku",
+    tip: "Learn the basics of qubits and quantum gates using IBM's Qiskit. Quantum advantage is real for optimization, cryptography, and drug discovery today.",
+    tags: ["#QuantumComputing", "#Qubits", "#FutureCS"],
+    imgId: "photo-1518770660439-4636190af475",
+    videoId: "WVv5OAR4Nik",
+    hasVideo: false
+  },
+  {
+    id: 6, cat: "Motivation", icon: "✦",
+    title: "The 1% Rule",
+    teaser: "Tiny consistent improvements compound into extraordinary transformation over time.",
+    quote: "Success is the product of daily habits, not once-in-a-lifetime transformations.",
+    cite: "— James Clear",
+    tip: "Improving 1% every day results in being 37x better after one year. Track one metric that matters, review weekly, and never miss twice.",
+    tags: ["#AtomicHabits", "#Consistency", "#Compounding"],
+    imgId: "photo-1499750310107-5fef28a66643",
+    videoId: "U2udvNQjTi4",
+    hasVideo: true
+  },
+  {
+    id: 7, cat: "Creativity", icon: "◐",
+    title: "The Beginner's Mind",
+    teaser: "In the beginner's mind there are many possibilities, in the expert's mind there are few.",
+    quote: "The secret of getting ahead is getting started.",
+    cite: "— Mark Twain",
+    tip: "Approach every project asking 'What if I knew nothing about this?' — challenge every assumption. The most creative breakthroughs come from unlearning.",
+    tags: ["#ShoshinMind", "#Creativity", "#Perspective"],
+    imgId: "photo-1476231682828-37e571bc172f",
+    videoId: "dJ1aG4lrCb8",
+    hasVideo: false
+  },
+  {
+    id: 8, cat: "Future", icon: "⌬",
+    title: "Web3 & Decentralization",
+    teaser: "The internet is evolving from platforms to protocols, from ownership to participation.",
+    quote: "The web as I envisaged it, we have not seen it yet. The future is still so much bigger than the past.",
+    cite: "— Tim Berners-Lee",
+    tip: "Smart contracts automate trust. Learn Solidity fundamentals on Ethereum testnet — even understanding the concept gives you edge in the decentralized future.",
+    tags: ["#Web3", "#Blockchain", "#dApps"],
+    imgId: "photo-1620321023374-d1a68fbc720d",
+    videoId: "nHhAEkG1y2U",
+    hasVideo: false
+  },
+  {
+    id: 9, cat: "Technology", icon: "⟨/⟩",
+    title: "Neural Network Intuition",
+    teaser: "Deep learning isn't magic — it's millions of tiny adjustments to millions of numbers.",
+    quote: "Deep learning is a form of machine learning that uses multiple layers of representation to learn complicated patterns in data.",
+    cite: "— Geoffrey Hinton",
+    tip: "Visualize neural nets as feature detectors: early layers detect edges, middle layers detect shapes, final layers detect concepts. Build intuition with TensorFlow Playground.",
+    tags: ["#DeepLearning", "#Neural Nets", "#AI"],
+    imgId: "photo-1555255707-c07966088b7b",
+    videoId: "aircAruvnKk",
+    hasVideo: true
+  },
+  {
+    id: 10, cat: "Motivation", icon: "✦",
+    title: "Flow State Mastery",
+    teaser: "When challenge meets skill perfectly, time dissolves and performance peaks.",
+    quote: "The best moments in our lives are not the passive, receptive, relaxing times... the best moments usually occur when a person's body or mind is stretched to its limits.",
+    cite: "— Mihaly Csikszentmihalyi",
+    tip: "Eliminate notifications 90 minutes before deep work. Use the Pomodoro technique and keep a distraction list to capture thoughts without breaking focus.",
+    tags: ["#FlowState", "#DeepWork", "#Focus"],
+    imgId: "photo-1499728603263-13726abce5fd",
+    videoId: "4YXJ746_9wc",
+    hasVideo: false
+  },
+  {
+    id: 11, cat: "Creativity", icon: "◐",
+    title: "Biomimicry & Innovation",
+    teaser: "3.8 billion years of R&D available — nature has already solved most of our problems.",
+    quote: "You could look at nature as being like a catalogue of products, and all of those have benefited from a 3.8 billion year research and development period.",
+    cite: "— Janine Benyus",
+    tip: "Next time you're stuck on a design problem, ask: how does nature solve this? Velcro came from burrs. Bullet trains from kingfisher beaks. Look outside.",
+    tags: ["#Biomimicry", "#Bio-inspired", "#Invention"],
+    imgId: "photo-1441974231531-c6227db76b6e",
+    videoId: "ZMd2s8aFCug",
+    hasVideo: false
+  },
+  {
+    id: 12, cat: "Future", icon: "⌬",
+    title: "Space Colonization",
+    teaser: "Humanity becoming multiplanetary is not science fiction — it's engineering in progress.",
+    quote: "The first step is to establish that something is possible; then probability will occur.",
+    cite: "— Elon Musk",
+    tip: "Study orbital mechanics, in-situ resource utilization (ISRU), and closed-loop life support. Space tech will drive Earth innovations for the next century.",
+    tags: ["#SpaceTech", "#Mars", "#MultiPlanetary"],
+    imgId: "photo-1446776653964-20c1d3a81b06",
+    videoId: "cAiN4QJJDQE",
+    hasVideo: true
+  },
+];
+
+/* ============================================================
+   CANVAS — Particle Stars
+   ============================================================ */
+(function initCanvas() {
+  const canvas = document.getElementById('star-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.5 + 0.3;
+      this.alpha = Math.random() * 0.8 + 0.2;
+      this.speed = Math.random() * 0.08 + 0.01;
+      this.drift = (Math.random() - 0.5) * 0.02;
+      this.twinkle = Math.random() * Math.PI * 2;
+      this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+      const hues = [200, 260, 320, 180, 240];
+      this.hue = hues[Math.floor(Math.random() * hues.length)];
+    }
+    update() {
+      this.y -= this.speed;
+      this.x += this.drift;
+      this.twinkle += this.twinkleSpeed;
+      if (this.y < 0) { this.y = H; this.x = Math.random() * W; }
+    }
+    draw() {
+      const alpha = this.alpha * (0.7 + 0.3 * Math.sin(this.twinkle));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 80%, 85%, ${alpha})`;
+      ctx.shadowColor = `hsla(${this.hue}, 100%, 70%, ${alpha})`;
+      ctx.shadowBlur = this.r * 4;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 220; i++) particles.push(new Particle());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (let p of particles) { p.update(); p.draw(); }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ============================================================
+   PARALLAX
+   ============================================================ */
+(function initParallax() {
+  const layer = document.getElementById('parallax-layer');
+  // Create floating orbs
+  const orbs = [
+    { size: 300, x: 80, y: 20, color: 'rgba(100,0,180,0.12)', speed: 0.02 },
+    { size: 200, x: 15, y: 60, color: 'rgba(0,80,200,0.1)', speed: -0.015 },
+    { size: 150, x: 70, y: 75, color: 'rgba(180,0,80,0.08)', speed: 0.025 },
+  ];
+  orbs.forEach(o => {
+    const el = document.createElement('div');
+    el.style.cssText = `position:absolute;width:${o.size}px;height:${o.size}px;left:${o.x}%;top:${o.y}%;background:radial-gradient(circle,${o.color} 0%,transparent 70%);border-radius:50%;filter:blur(30px);`;
+    el.dataset.speed = o.speed;
+    layer.appendChild(el);
+  });
+
+  document.addEventListener('mousemove', e => {
+    const cx = e.clientX / window.innerWidth - 0.5;
+    const cy = e.clientY / window.innerHeight - 0.5;
+    layer.querySelectorAll('div').forEach(el => {
+      const s = parseFloat(el.dataset.speed);
+      el.style.transform = `translate(${cx * s * 200}px, ${cy * s * 200}px)`;
+    });
+  });
+})();
+
+/* ============================================================
+   CURSOR — CODING MAGIC
+   ============================================================ */
+(function initCursor() {
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  if (!cursor || !ring) return;
+
+  let mx = 0, my = 0;       // raw mouse
+  let rx = 0, ry = 0;       // ring lerp
+  let ringAngle = 0;
+  let trail = [];
+  const TRAIL_LEN = 10;
+  const colors = ['#00f5ff','#bf00ff','#ff006e','#ffd700','#ffffff'];
+
+  // Snap cursor directly to mouse — zero lag
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+    spawnTrail(mx, my);
+  });
+
+  // Click sparks
+  document.addEventListener('mousedown', e => {
+    cursor.classList.add('clicking');
+    ring.classList.add('clicking');
+    spawnSparks(e.clientX, e.clientY);
+    setTimeout(() => { cursor.classList.remove('clicking'); ring.classList.remove('clicking'); }, 220);
+  });
+
+  // Hover detection
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('.star-card, .nav-btn, .cat-btn, .btn-primary, .btn-secondary, .modal-close');
+    if (el) { cursor.classList.add('hovering'); ring.classList.add('hovering'); }
+  });
+  document.addEventListener('mouseout', e => {
+    const el = e.target.closest('.star-card, .nav-btn, .cat-btn, .btn-primary, .btn-secondary, .modal-close');
+    if (el) { cursor.classList.remove('hovering'); ring.classList.remove('hovering'); }
+  });
+
+  // Ring — smooth follow + spin
+  (function animRing() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ringAngle += 1.8;
+    ring.style.left      = rx + 'px';
+    ring.style.top       = ry + 'px';
+    ring.style.transform = `translate(-50%,-50%) rotate(${ringAngle}deg)`;
+    requestAnimationFrame(animRing);
+  })();
+
+  // Comet trail dots
+  function spawnTrail(x, y) {
+    const dot = document.createElement('div');
+    dot.className = 'cursor-trail';
+    const size = Math.random() * 5 + 2;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    dot.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${color};box-shadow:0 0 ${size*2}px ${color};`;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 500);
+  }
+
+  // Click spark burst
+  function spawnSparks(x, y) {
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const spark = document.createElement('div');
+      spark.className = 'cursor-spark';
+      const angle  = (i / count) * Math.PI * 2;
+      const dist   = 30 + Math.random() * 50;
+      const sx     = Math.cos(angle) * dist + 'px';
+      const sy     = Math.sin(angle) * dist + 'px';
+      const color  = colors[i % colors.length];
+      spark.style.cssText = `left:${x}px;top:${y}px;background:${color};box-shadow:0 0 6px ${color};--sx:${sx};--sy:${sy};animation-duration:${0.4+Math.random()*0.3}s`;
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 700);
+    }
+  }
+})();
+
+/* ============================================================
+   STAR CARD MOUSE GLOW
+   ============================================================ */
+function initCardGlow() {
+  document.querySelectorAll('.star-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+      const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+}
+
+/* ============================================================
+   RENDER STARS
+   ============================================================ */
+function renderStars(filter = 'All') {
+  const grid = document.getElementById('stars-grid');
+  grid.innerHTML = '';
+  const filtered = filter === 'All' ? STARS : STARS.filter(s => s.cat === filter);
+  filtered.forEach((star, i) => {
+    const card = document.createElement('div');
+    card.className = 'star-card';
+    card.dataset.cat = star.cat;
+    card.style.animationDelay = (i * 0.07) + 's';
+
+    const videoEmbed = star.hasVideo
+      ? `<div class="star-video-bg">
+           <iframe src="https://www.youtube.com/embed/${star.videoId}?autoplay=1&mute=1&loop=1&playlist=${star.videoId}&controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay" allowfullscreen></iframe>
+         </div>`
+      : '';
+
+    card.innerHTML = `
+      ${videoEmbed}
+      <div class="star-dot"></div>
+      <span class="star-icon">${star.icon}</span>
+      <div class="star-cat">${star.cat}</div>
+      <div class="star-title">${star.title}</div>
+      <div class="star-teaser">${star.teaser}</div>
+      <div class="star-explore">Explore Star</div>
+    `;
+    card.addEventListener('click', () => openModal(star));
+    grid.appendChild(card);
+  });
+  initCardGlow();
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+const catColors = {
+  Technology: '#00f5ff',
+  Motivation: '#ffd700',
+  Creativity: '#ff006e',
+  Future: '#bf00ff'
+};
+
+function openModal(star) {
+  const overlay = document.getElementById('modal-overlay');
+  const color = catColors[star.cat] || '#00f5ff';
+
+  // Media section
+  const mediaEl = document.getElementById('modal-media');
+  mediaEl.innerHTML = `
+    <div style="position:relative;">
+      <img class="modal-img" 
+           src="https://images.unsplash.com/${star.imgId}?w=900&q=80&auto=format&fit=crop" 
+           alt="${star.title}"
+           loading="lazy"
+           onerror="this.parentElement.innerHTML='<div class=\\'modal-img-placeholder\\'>${star.icon}</div>'">
+    </div>`;
+
+  document.getElementById('modal-cat').textContent = star.cat.toUpperCase();
+  document.getElementById('modal-cat').style.color = color;
+  document.getElementById('modal-title').textContent = star.title;
+
+  const quoteWrap = document.getElementById('modal-quote-wrap');
+  quoteWrap.style.borderLeftColor = color;
+  quoteWrap.style.background = color.replace('#', 'rgba(') + ',0.04)'.replace('rgba(','').replace(')','');
+  document.getElementById('modal-quote').textContent = '"' + star.quote + '"';
+  document.getElementById('modal-cite').textContent = star.cite;
+
+  document.getElementById('modal-tip').textContent = star.tip;
+
+  const tagsEl = document.getElementById('modal-tags');
+  tagsEl.innerHTML = star.tags.map(t => `<span class="modal-tag" style="border-color:${color}30;color:${color}99">${t}</span>`).join('');
+
+  // Add YouTube video embed at bottom
+  const videoHtml = `
+    <div style="margin-top:20px;">
+      <div class="modal-tip-label" style="margin-bottom:12px;">// Featured Video</div>
+      <div class="modal-video-wrap">
+        <iframe src="https://www.youtube.com/embed/${star.videoId}?autoplay=0&mute=0&rel=0&modestbranding=1"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+    </div>`;
+  document.getElementById('modal-tags').insertAdjacentHTML('afterend', videoHtml);
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // Clean up extra video
+  const extras = document.getElementById('modal').querySelectorAll('.modal-video-wrap');
+  extras.forEach(el => el.parentElement.remove());
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ============================================================
+   CATEGORY FILTER
+   ============================================================ */
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderStars(btn.dataset.cat);
+  });
+});
+
+/* ============================================================
+   EXPLORE MODE
+   ============================================================ */
+const exploreBtn = document.getElementById('explore-toggle');
+exploreBtn.addEventListener('click', () => {
+  document.body.classList.toggle('immersive');
+  const active = document.body.classList.contains('immersive');
+  exploreBtn.textContent = active ? '✕ Exit Mode' : '⊹ Explore Mode';
+  exploreBtn.classList.toggle('active', active);
+  if (active) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+});
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener('load', () => {
+  renderStars();
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2800);
+});
+
+
+/* ============================================================
+   MOBILE NAV HAMBURGER
+   ============================================================ */
+document.getElementById('nav-hamburger').addEventListener('click', () => {
+  document.getElementById('nav-mobile').classList.toggle('open');
+});
+document.querySelectorAll('.nav-mobile-link').forEach(l => {
+  l.addEventListener('click', () => document.getElementById('nav-mobile').classList.remove('open'));
+});
+
+/* ============================================================
+   PRICING TOGGLE
+   ============================================================ */
+const pToggle = document.getElementById('pricing-toggle');
+let yearly = false;
+pToggle.addEventListener('click', () => {
+  yearly = !yearly;
+  pToggle.classList.toggle('on', yearly);
+  document.querySelectorAll('.price-val').forEach(el => {
+    el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+  });
+});
+
+/* ============================================================
+   COUNTER ANIMATION
+   ============================================================ */
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const dur = 1800;
+    const step = 16;
+    const inc = target / (dur / step);
+    let cur = 0;
+    const timer = setInterval(() => {
+      cur += inc;
+      if (cur >= target) { cur = target; clearInterval(timer); }
+      el.textContent = Math.floor(cur).toLocaleString() + (el.dataset.count === '99' ? '%' : '+');
+    }, step);
+  });
+}
+const counterObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateCounters(); counterObs.disconnect(); }
+}, { threshold: 0.4 });
+const statsEl = document.querySelector('.about-stats');
+if (statsEl) counterObs.observe(statsEl);
+
+/* ============================================================
+   SCROLL REVEAL FOR NEW SECTIONS
+   ============================================================ */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.product-card, .testi-card, .pricing-card, .team-card, .pillar, .about-img-wrap, .about-stats, .contact-inner').forEach(el => {
+  el.classList.add('reveal');
+  revealObs.observe(el);
+});
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('form-success').classList.remove('hidden');
+}
+
+/* ============================================================
+   ACTIVE NAV LINK ON SCROLL
+   ============================================================ */
+const sections = ['about','products','cosmos','pricing','team','contact'];
+const linkMap = {};
+sections.forEach(id => {
+  const link = document.querySelector(`.nav-link[href="#${id}"]`);
+  if (link) linkMap[id] = link;
+});
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && linkMap[e.target.id]) {
+      Object.values(linkMap).forEach(l => l.style.color = '');
+      linkMap[e.target.id].style.color = 'var(--neon-cyan)';
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+
+</script>
+</body>
+</html>

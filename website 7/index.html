@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Magic - Transform Your Digital Presence</title>
+    <meta name="description" content="Coding Magic - Modern tech solutions for digital transformation">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        black: '#000000',
+                        white: '#FFFFFF',
+                        gray: {
+                            50: '#F9FAFB',
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            400: '#9CA3AF',
+                            500: '#6B7280',
+                            600: '#4B5563',
+                            700: '#374151',
+                            800: '#1F2937',
+                            900: '#111827',
+                            950: '#030712',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar - Black & White */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFFFFF;
+            border-radius: 0;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E5E7EB;
+        }
+        
+        /* Pure Black & White Theme */
+        .gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #9CA3AF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 100%);
+        }
+        
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(135deg, #FFFFFF, #9CA3AF);
+            padding: 1px;
+        }
+        
+        /* Glassmorphism - Monochrome */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-light {
+            background: rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Video Background */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: grayscale(100%) contrast(1.2);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+        
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        /* Progress Bar - White */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: #FFFFFF;
+            z-index: 100;
+            transition: width 0.1s;
+        }
+        
+        /* Card Hover Effects - Monochrome */
+        .magic-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #000000;
+        }
+        .magic-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Glow Effects - White */
+        .glow-white {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            '0%, 100%': { transform: translateY(0px); }
+            '50%': { transform: translateY(-20px); }
+        }
+        
+        /* Toast - Black & White */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            color: #FFFFFF;
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        /* Logo Scroll */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .logo-scroll {
+            animation: scroll 30s linear infinite;
+        }
+        
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.active {
+            max-height: 500px;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 50;
+        }
+        
+        /* Custom Button Styles - Monochrome */
+        .btn-primary {
+            background: #FFFFFF;
+            color: #000000;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: #F3F4F6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-outline:hover {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+        }
+        
+        /* Particle Canvas */
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        /* Section Alternating */
+        .section-dark {
+            background: #000000;
+            color: #FFFFFF;
+        }
+        .section-light {
+            background: #FFFFFF;
+            color: #000000;
+        }
+        .section-gray {
+            background: #F9FAFB;
+            color: #000000;
+        }
+        
+        /* Text Selection */
+        ::selection {
+            background: #FFFFFF;
+            color: #000000;
+        }
+    </style>
+</head>
+<body class="font-sans bg-black text-white overflow-x-hidden">
+
+    <!-- Progress Bar -->
+    <div id="progress-bar" style="width: 0%"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="flex flex-col items-center">
+            <div class="w-16 h-16 border-2 border-white border-t-transparent animate-spin mb-4"></div>
+            <div class="text-3xl font-bold font-display tracking-widest">CODING MAGIC</div>
+            <div class="text-gray-400 text-sm mt-2 uppercase tracking-widest">Loading</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-white text-black rounded-none flex items-center justify-center mr-3">
+                        <i class="fas fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-wider">CODING<span class="text-gray-400">MAGIC</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-white transition-colors font-medium uppercase text-sm tracking-wider">Home</a>
+                    <a href="#features" class="nav-link text-gray-300 hover:text-white transition-colors font-medium uppercase text-sm tracking-wider">Features</a>
+                    <a href="#pricing" class="nav-link text-gray-300 hover:text-white transition-colors font-medium uppercase text-sm tracking-wider">Pricing</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-white transition-colors font-medium uppercase text-sm tracking-wider">About</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-white transition-colors font-medium uppercase text-sm tracking-wider">Contact</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="btn-primary px-6 py-2.5 uppercase text-sm tracking-wider">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-white hover:text-gray-300">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden glass border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2 bg-black">
+                <a href="#home" class="block px-3 py-2 text-gray-300 hover:text-white font-medium uppercase text-sm tracking-wider">Home</a>
+                <a href="#features" class="block px-3 py-2 text-gray-300 hover:text-white font-medium uppercase text-sm tracking-wider">Features</a>
+                <a href="#pricing" class="block px-3 py-2 text-gray-300 hover:text-white font-medium uppercase text-sm tracking-wider">Pricing</a>
+                <a href="#about" class="block px-3 py-2 text-gray-300 hover:text-white font-medium uppercase text-sm tracking-wider">About</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-300 hover:text-white font-medium uppercase text-sm tracking-wider">Contact</a>
+                <button class="w-full mt-4 btn-primary px-6 py-3 uppercase text-sm tracking-wider">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <!-- Video Background -->
+        <video class="video-background" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=1080&fit=crop">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-devices-99786-large.mp4" type="video/mp4">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=1080&fit=crop" alt="Technology Background">
+        </video>
+        
+        <!-- Overlay -->
+        <div class="video-overlay"></div>
+        
+        <!-- Particle Canvas -->
+        <canvas id="particles-canvas"></canvas>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8 hero-content">
+                    <div class="inline-flex items-center px-4 py-2 glass text-sm font-medium text-white mb-4 border border-white/20 uppercase tracking-widest">
+                        <span class="flex h-1 w-1 bg-white mr-2"></span>
+                        New Release
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight text-white tracking-tight">
+                        Weave Your <br>
+                        <span class="text-gray-400" id="animatedText">Digital Dreams</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 max-w-lg leading-relaxed">
+                        Transform your ideas into reality with Coding Magic. We craft powerful, scalable solutions that make your business stand out.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primary px-8 py-4 text-lg flex items-center justify-center gap-2 group">
+                            Start Free Trial
+                            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button class="btn-outline px-8 py-4 text-lg flex items-center justify-center gap-2">
+                            <i class="fas fa-play text-sm"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-none border-2 border-black grayscale" alt="User">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-none border-2 border-black grayscale" alt="User">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-10 h-10 rounded-none border-2 border-black grayscale" alt="User">
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-semibold text-white">2,000+</div>
+                            <div class="text-gray-500">Active Users</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Dashboard Preview -->
+                <div class="relative lg:h-[600px] flex items-center justify-center hero-image">
+                    <div class="relative w-full max-w-lg animate-float">
+                        <!-- Main Dashboard Card -->
+                        <div class="glass rounded-none p-6 shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500 border border-white/10">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-white text-black flex items-center justify-center">
+                                        <i class="fas fa-code text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-white">Dashboard</div>
+                                        <div class="text-sm text-gray-400">Real-time data</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-1">
+                                    <div class="w-3 h-3 bg-white"></div>
+                                    <div class="w-3 h-3 bg-gray-600"></div>
+                                    <div class="w-3 h-3 bg-gray-800"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Code Visualization -->
+                            <div class="space-y-4 font-mono text-sm">
+                                <div class="flex gap-2 text-gray-500">
+                                    <span class="text-white">const</span>
+                                    <span class="text-gray-300">magic</span>
+                                    <span>=</span>
+                                    <span class="text-white">new</span>
+                                    <span class="text-gray-300">CodingMagic</span>();
+                                </div>
+                                <div class="h-32 bg-white/5 p-4 border border-white/10">
+                                    <div class="flex items-end gap-2 h-full">
+                                        <div class="flex-1 bg-white/80" style="height: 60%"></div>
+                                        <div class="flex-1 bg-white/80" style="height: 80%"></div>
+                                        <div class="flex-1 bg-white/80" style="height: 45%"></div>
+                                        <div class="flex-1 bg-white/80" style="height: 90%"></div>
+                                        <div class="flex-1 bg-white/80" style="height: 70%"></div>
+                                        <div class="flex-1 bg-white" style="height: 100%"></div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 pt-4">
+                                    <div class="text-center p-3 bg-white/5 border border-white/10">
+                                        <div class="text-2xl font-bold text-white">98%</div>
+                                        <div class="text-xs text-gray-500">Uptime</div>
+                                    </div>
+                                    <div class="text-center p-3 bg-white/5 border border-white/10">
+                                        <div class="text-2xl font-bold text-white">2.5s</div>
+                                        <div class="text-xs text-gray-500">Load</div>
+                                    </div>
+                                    <div class="text-center p-3 bg-white/5 border border-white/10">
+                                        <div class="text-2xl font-bold text-white">50k</div>
+                                        <div class="text-xs text-gray-500">Users</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-8 -right-8 glass rounded-none p-4 shadow-xl animate-float-delayed border border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white text-black flex items-center justify-center">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white">Completed</div>
+                                    <div class="text-xs text-gray-400">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-6 -left-6 glass rounded-none p-4 shadow-xl animate-float border border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white text-black flex items-center justify-center">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white">New Project</div>
+                                    <div class="text-xs text-gray-400">Started</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section - Light -->
+    <section class="py-20 section-gray overflow-hidden border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <p class="text-center text-gray-500 font-medium uppercase tracking-widest text-sm">Trusted by industry leaders</p>
+        </div>
+        
+        <div class="relative">
+            <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-gray-50 to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-gray-50 to-transparent z-10"></div>
+            
+            <div class="flex logo-scroll">
+                <div class="flex items-center gap-16 px-8">
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-cube text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">TECHCORP</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-layer-group text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">STACKFLOW</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-hexagon text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">HEXAGON</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-diamond text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">DIAMOND</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-rocket text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">ROCKET</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-bolt text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">VOLTAGE</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-16 px-8">
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-cube text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">TECHCORP</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-layer-group text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">STACKFLOW</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-hexagon text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">HEXAGON</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-diamond text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">DIAMOND</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-rocket text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">ROCKET</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors">
+                        <i class="fas fa-bolt text-2xl"></i>
+                        <span class="text-xl font-bold tracking-wider">VOLTAGE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section - Dark -->
+    <section id="features" class="py-24 section-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 text-white tracking-tight">Powerful <span class="text-gray-400">Features</span></h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Everything you need to scale your business</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card magic-card rounded-none p-8">
+                    <div class="w-14 h-14 bg-white text-black flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Lightning Fast</h3>
+                    <p class="text-gray-400 leading-relaxed">Optimized performance ensuring your applications run at peak speed with 99.9% uptime guarantee.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card magic-card rounded-none p-8">
+                    <div class="w-14 h-14 bg-white text-black flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Enterprise Security</h3>
+                    <p class="text-gray-400 leading-relaxed">Bank-grade encryption and advanced threat protection to keep your data safe and secure.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card magic-card rounded-none p-8">
+                    <div class="w-14 h-14 bg-white text-black flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">AI-Powered</h3>
+                    <p class="text-gray-400 leading-relaxed">Leverage machine learning algorithms to automate workflows and gain predictive insights.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card magic-card rounded-none p-8">
+                    <div class="w-14 h-14 bg-white text-black flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Real-time Sync</h3>
+                    <p class="text-gray-400 leading-relaxed">Keep your team aligned with instant data synchronization across all devices and platforms.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card magic-card rounded-none p-8">
+                    <div class="w-14 h-14 bg-white text-black flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Advanced Analytics</h3>
+                    <p class="text-gray-400 leading-relaxed">Comprehensive dashboards and reports to track KPIs and make data-driven decisions.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card magic-card rounded-none p-8">
+                    <div class="w-14 h-14 bg-white text-black flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Easy Integration</h3>
+                    <p class="text-gray-400 leading-relaxed">Connect with 100+ popular tools and services through our robust API and native integrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section - White -->
+    <section class="py-24 section-light relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, black 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-black">
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="50000">0</div>
+                    <div class="text-gray-500 flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="1200">0</div>
+                    <div class="text-gray-500 flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Projects</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="85">0</div>
+                    <div class="text-gray-500 flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                        <i class="fas fa-globe"></i>
+                        <span>Countries</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-5xl md:text-6xl font-bold mb-2 counter" data-target="24">0</div>
+                    <div class="text-gray-500 flex items-center justify-center gap-2 uppercase tracking-wider text-sm">
+                        <i class="fas fa-award"></i>
+                        <span>Awards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works - Gray -->
+    <section id="about" class="py-24 section-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 text-black tracking-tight">How It <span class="text-gray-400">Works</span></h2>
+                <p class="text-xl text-gray-500">Get started in three simple steps</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="relative text-center step-item">
+                    <div class="w-20 h-20 bg-black text-white flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg relative z-10">
+                        1
+                    </div>
+                    <div class="bg-white rounded-none p-8 shadow-lg border border-gray-200">
+                        <div class="w-16 h-16 bg-gray-100 flex items-center justify-center mx-auto mb-4 text-black text-2xl">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-black">Create Account</h3>
+                        <p class="text-gray-500">Sign up in seconds with your email. No credit card required.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center step-item md:mt-12">
+                    <div class="w-20 h-20 bg-black text-white flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg relative z-10">
+                        2
+                    </div>
+                    <div class="bg-white rounded-none p-8 shadow-lg border border-gray-200">
+                        <div class="w-16 h-16 bg-gray-100 flex items-center justify-center mx-auto mb-4 text-black text-2xl">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-black">Configure Setup</h3>
+                        <p class="text-gray-500">Customize your dashboard and integrate your favorite tools.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center step-item">
+                    <div class="w-20 h-20 bg-black text-white flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg relative z-10">
+                        3
+                    </div>
+                    <div class="bg-white rounded-none p-8 shadow-lg border border-gray-200">
+                        <div class="w-16 h-16 bg-gray-100 flex items-center justify-center mx-auto mb-4 text-black text-2xl">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-black">Launch & Scale</h3>
+                        <p class="text-gray-500">Deploy your solution and watch your business grow.</p>
+                    </div>
+                </div>
+
+                <!-- Connecting Lines (Desktop) -->
+                <div class="hidden md:block absolute top-10 left-1/3 right-1/3 h-px bg-gray-300"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials - Dark -->
+    <section class="py-24 section-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 text-white tracking-tight">What Our <span class="text-gray-400">Clients Say</span></h2>
+                <p class="text-xl text-gray-400">Trusted by thousands of happy customers</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden" id="testimonialSlider">
+                    <div class="flex transition-transform duration-500" id="testimonialTrack">
+                        <!-- Testimonial 1 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white/5 rounded-none p-8 md:p-12 shadow-xl border border-white/10 text-center">
+                                <div class="flex justify-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop" alt="Client" class="w-20 h-20 rounded-none object-cover border-2 border-white grayscale">
+                                </div>
+                                <div class="flex justify-center gap-1 mb-6 text-white text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xl text-gray-300 mb-6 italic">"Coding Magic transformed our digital infrastructure completely. The ROI we've seen in just 6 months is incredible."</p>
+                                <div>
+                                    <div class="font-bold text-lg text-white">Michael Chen</div>
+                                    <div class="text-gray-400">CTO, TechStart Inc.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white/5 rounded-none p-8 md:p-12 shadow-xl border border-white/10 text-center">
+                                <div class="flex justify-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop" alt="Client" class="w-20 h-20 rounded-none object-cover border-2 border-white grayscale">
+                                </div>
+                                <div class="flex justify-center gap-1 mb-6 text-white text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xl text-gray-300 mb-6 italic">"The best platform we've ever used. Intuitive interface, powerful features, and outstanding support."</p>
+                                <div>
+                                    <div class="font-bold text-lg text-white">Sarah Johnson</div>
+                                    <div class="text-gray-400">Product Manager, InnovateCo</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white/5 rounded-none p-8 md:p-12 shadow-xl border border-white/10 text-center">
+                                <div class="flex justify-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="Client" class="w-20 h-20 rounded-none object-cover border-2 border-white grayscale">
+                                </div>
+                                <div class="flex justify-center gap-1 mb-6 text-white text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-xl text-gray-300 mb-6 italic">"From onboarding to daily operations, everything is seamless. The automation features saved us 20+ hours per week."</p>
+                                <div>
+                                    <div class="font-bold text-lg text-white">David Park</div>
+                                    <div class="text-gray-400">CEO, GrowthLabs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-center items-center gap-4 mt-8">
+                    <button id="prevTestimonial" class="w-12 h-12 bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="flex gap-2" id="testimonialDots">
+                        <button class="w-3 h-3 bg-white transition-all"></button>
+                        <button class="w-3 h-3 bg-gray-600 transition-all"></button>
+                        <button class="w-3 h-3 bg-gray-600 transition-all"></button>
+                    </div>
+                    <button id="nextTestimonial" class="w-12 h-12 bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section - Light -->
+    <section id="pricing" class="py-24 section-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 text-black tracking-tight">Simple, Transparent <span class="text-gray-400">Pricing</span></h2>
+                <p class="text-xl text-gray-500 mb-8">Choose the plan that fits your needs</p>
+                
+                <!-- Toggle -->
+                <div class="flex items-center justify-center gap-4">
+                    <span class="text-gray-500 font-medium uppercase text-sm tracking-wider" id="monthlyLabel">Monthly</span>
+                    <div class="relative inline-block w-14 h-8 align-middle select-none">
+                        <input type="checkbox" id="pricingToggle" class="toggle-checkbox absolute block w-6 h-6 rounded-none bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-300 top-1 left-1 checked:left-7 checked:border-black checked:bg-black">
+                        <label for="pricingToggle" class="toggle-label block overflow-hidden h-8 rounded-none bg-gray-300 cursor-pointer transition-colors duration-300 checked:bg-black"></label>
+                    </div>
+                    <span class="text-gray-500 font-medium uppercase text-sm tracking-wider" id="yearlyLabel">Yearly <span class="text-black font-semibold">-20%</span></span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic -->
+                <div class="pricing-card bg-white rounded-none p-8 shadow-lg border border-gray-200 hover:border-black transition-all duration-300">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-black mb-2 uppercase tracking-wider">Basic</h3>
+                        <p class="text-gray-500">For individuals and small teams</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold text-black price-amount" data-monthly="29" data-yearly="23">$29</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>Up to 5 team members</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>10GB storage</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>Basic analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>Email support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-none border-2 border-black text-black font-semibold hover:bg-black hover:text-white transition-all duration-300 uppercase tracking-wider">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Pro (Popular) -->
+                <div class="pricing-card bg-black rounded-none p-8 shadow-2xl border-2 border-black relative transform md:-translate-y-4 text-white">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-white text-black px-4 py-1 text-sm font-semibold uppercase tracking-wider">Most Popular</span>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase tracking-wider">Pro</h3>
+                        <p class="text-gray-400">For growing businesses</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold text-white price-amount" data-monthly="79" data-yearly="63">$79</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <i class="fas fa-check text-white"></i>
+                            <span>Up to 25 team members</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <i class="fas fa-check text-white"></i>
+                            <span>100GB storage</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <i class="fas fa-check text-white"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <i class="fas fa-check text-white"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <i class="fas fa-check text-white"></i>
+                            <span>Custom integrations</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-none bg-white text-black font-semibold hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card bg-white rounded-none p-8 shadow-lg border border-gray-200 hover:border-black transition-all duration-300">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-black mb-2 uppercase tracking-wider">Enterprise</h3>
+                        <p class="text-gray-500">For large organizations</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold text-black price-amount" data-monthly="199" data-yearly="159">$199</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>Unlimited team members</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>Unlimited storage</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>Custom analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>24/7 dedicated support</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-check text-black"></i>
+                            <span>SLA guarantee</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-none border-2 border-black text-black font-semibold hover:bg-black hover:text-white transition-all duration-300 uppercase tracking-wider">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section - Dark -->
+    <section class="py-24 section-dark">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4 text-white tracking-tight">Frequently Asked <span class="text-gray-400">Questions</span></h2>
+                <p class="text-xl text-gray-400">Everything you need to know</p>
+            </div>
+
+            <div class="space-y-4" id="faqContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white/5 rounded-none border border-white/10 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg text-white">How does the 14-day free trial work?</span>
+                        <i class="fas fa-chevron-down text-white transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-400">Start your free trial today with full access to all features. No credit card required. After 14 days, choose a plan that works for you.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white/5 rounded-none border border-white/10 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg text-white">Can I change my plan later?</span>
+                        <i class="fas fa-chevron-down text-white transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-400">Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white/5 rounded-none border border-white/10 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg text-white">Is my data secure?</span>
+                        <i class="fas fa-chevron-down text-white transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-400">Security is our top priority. We use bank-level 256-bit encryption and comply with GDPR, SOC 2 standards.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white/5 rounded-none border border-white/10 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg text-white">Do you offer refunds?</span>
+                        <i class="fas fa-chevron-down text-white transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-400">Yes, we offer a 30-day money-back guarantee. If you're not satisfied, contact us for a full refund.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-white/5 rounded-none border border-white/10 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg text-white">What integrations do you support?</span>
+                        <i class="fas fa-chevron-down text-white transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-400">We integrate with 100+ popular tools including Slack, Salesforce, HubSpot, Zapier, Google Workspace, and more.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item bg-white/5 rounded-none border border-white/10 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg text-white">How do I get support?</span>
+                        <i class="fas fa-chevron-down text-white transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-4 text-gray-400">We offer 24/7 support via live chat, email, and phone. Pro and Enterprise plans get priority support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - Black -->
+    <section id="contact" class="py-24 bg-black relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6 tracking-tight">Ready to Get Started?</h2>
+            <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">Join thousands of companies already using Coding Magic to transform their digital presence.</p>
+            
+            <form id="subscribeForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-4">
+                <input type="email" placeholder="Enter your email" required class="flex-1 px-6 py-4 bg-white text-black focus:outline-none focus:ring-2 focus:ring-white transition-shadow">
+                <button type="submit" class="px-8 py-4 bg-white text-black font-semibold hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-gray-500 text-sm">No spam, unsubscribe at any time. Read our <a href="#" class="underline hover:text-white">Privacy Policy</a>.</p>
+        </div>
+    </section>
+
+    <!-- Footer - White -->
+    <footer class="bg-white text-black pt-20 pb-10 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <!-- Company -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 uppercase tracking-wider">Company</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-black transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Product -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 uppercase tracking-wider">Product</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-black transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Integrations</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 uppercase tracking-wider">Resources</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-black transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 uppercase tracking-wider">Legal</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-black transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Terms</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Security</a></li>
+                        <li><a href="#" class="hover:text-black transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-black text-white flex items-center justify-center">
+                        <i class="fas fa-wand-magic-sparkles text-sm"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-wider">CODING<span class="text-gray-400">MAGIC</span></span>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="#" class="w-10 h-10 bg-gray-100 flex items-center justify-center hover:bg-black hover:text-white transition-all text-gray-600">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-100 flex items-center justify-center hover:bg-black hover:text-white transition-all text-gray-600">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-100 flex items-center justify-center hover:bg-black hover:text-white transition-all text-gray-600">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-100 flex items-center justify-center hover:bg-black hover:text-white transition-all text-gray-600">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
+                <p class="text-gray-500 text-sm">© 2024 Coding Magic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top w-12 h-12 bg-white text-black border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white transition-all">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button id="chatToggle" class="w-14 h-14 bg-black text-white border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+            <i class="fas fa-comment text-xl"></i>
+        </button>
+        <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-80 bg-white rounded-none shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="bg-black p-4 text-white">
+                <h4 class="font-semibold uppercase tracking-wider">Support</h4>
+                <p class="text-sm text-gray-400">We typically reply in minutes</p>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto bg-gray-50" id="chatMessages">
+                <div class="flex gap-2 mb-4">
+                    <div class="w-8 h-8 bg-black text-white flex items-center justify-center text-xs">CM</div>
+                    <div class="bg-white p-3 rounded-none text-sm text-gray-600 border border-gray-200">
+                        Hello! How can we help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 bg-white">
+                <div class="flex gap-2">
+                    <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 border border-gray-300 focus:outline-none focus:border-black text-sm">
+                    <button class="w-10 h-10 bg-black text-white flex items-center justify-center hover:bg-gray-800">
+                        <i class="fas fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast flex items-center gap-3">
+        <i class="fas fa-check-circle text-white text-xl"></i>
+        <div>
+            <div class="font-semibold text-white">Success!</div>
+            <div class="text-sm text-gray-400" id="toastMessage">Operation completed successfully.</div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 z-50 transform translate-y-full transition-transform duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-600 text-sm">We use cookies to enhance your experience. By continuing, you agree to our use of cookies.</p>
+            <div class="flex gap-3">
+                <button onclick="hideCookieConsent()" class="px-4 py-2 text-gray-600 hover:text-black text-sm font-medium">Learn More</button>
+                <button onclick="hideCookieConsent()" class="px-6 py-2 bg-black text-white text-sm font-medium hover:bg-gray-800 uppercase tracking-wider">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 1500);
+            
+            // Show cookie consent after delay
+            setTimeout(() => {
+                document.getElementById('cookieConsent').classList.remove('translate-y-full');
+            }, 3000);
+        });
+
+        function hideCookieConsent() {
+            document.getElementById('cookieConsent').classList.add('translate-y-full');
+        }
+
+        // GSAP ScrollTrigger Registration
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('glass', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+            
+            // Progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + "%";
+            
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Particle Animation - White Particles
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Hero Animations
+        gsap.from(".hero-content > *", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.5
+        });
+
+        gsap.from(".hero-image", {
+            x: 50,
+            opacity: 0,
+            duration: 1.2,
+            delay: 0.8,
+            ease: "power3.out"
+        });
+
+        // Text animation
+        const words = ["Digital Dreams", "Code Reality", "Future Tech", "Innovation"];
+        let wordIndex = 0;
+        const animatedText = document.getElementById('animatedText');
+        
+        setInterval(() => {
+            gsap.to(animatedText, {
+                opacity: 0,
+                y: -20,
+                duration: 0.5,
+                onComplete: () => {
+                    wordIndex = (wordIndex + 1) % words.length;
+                    animatedText.textContent = words[wordIndex];
+                    gsap.to(animatedText, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5
+                    });
+                }
+            });
+        }, 3000);
+
+        // Scroll Animations
+        gsap.utils.toArray('.feature-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.1
+            });
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 85%",
+                    once: true
+                },
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                ease: "power2.out"
+            });
+        });
+
+        // Step animations
+        gsap.utils.toArray('.step-item').forEach((step, i) => {
+            gsap.from(step, {
+                scrollTrigger: {
+                    trigger: step,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.2
+            });
+        });
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        const testimonialDots = document.querySelectorAll('#testimonialDots button');
+        const totalTestimonials = 3;
+
+        function updateTestimonial(index) {
+            testimonialTrack.style.transform = `translateX(-${index * 100}%)`;
+            testimonialDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-gray-600');
+                    dot.classList.add('bg-white');
+                } else {
+                    dot.classList.add('bg-gray-600');
+                    dot.classList.remove('bg-white');
+                }
+            });
+            currentTestimonial = index;
+        }
+
+        document.getElementById('nextTestimonial').addEventListener('click', () => {
+            updateTestimonial((currentTestimonial + 1) % totalTestimonials);
+        });
+
+        document.getElementById('prevTestimonial').addEventListener('click', () => {
+            updateTestimonial((currentTestimonial - 1 + totalTestimonials) % totalTestimonials);
+        });
+
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => updateTestimonial(index));
+        });
+
+        // Auto-play testimonials
+        setInterval(() => {
+            updateTestimonial((currentTestimonial + 1) % totalTestimonials);
+        }, 5000);
+
+        // Pricing Toggle
+        const pricingToggle = document.getElementById('pricingToggle');
+        const priceAmounts = document.querySelectorAll('.price-amount');
+        
+        pricingToggle.addEventListener('change', (e) => {
+            const isYearly = e.target.checked;
+            priceAmounts.forEach(price => {
+                const monthly = price.getAttribute('data-monthly');
+                const yearly = price.getAttribute('data-yearly');
+                gsap.to(price, {
+                    opacity: 0,
+                    y: -10,
+                    duration: 0.2,
+                    onComplete: () => {
+                        price.textContent = '$' + (isYearly ? yearly : monthly);
+                        gsap.to(price, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.2
+                        });
+                    }
+                });
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('i');
+                const isActive = content.classList.contains('active');
+                
+                // Close all others
+                document.querySelectorAll('.accordion-content').forEach(c => {
+                    c.classList.remove('active');
+                    c.style.maxHeight = null;
+                });
+                document.querySelectorAll('.faq-trigger i').forEach(i => {
+                    i.style.transform = 'rotate(0deg)';
+                });
+                
+                // Toggle current
+                if (!isActive) {
+                    content.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Chat Widget
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.toggle('hidden');
+        });
+
+        // Back to Top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form Submissions
+        document.getElementById('subscribeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Thank you for subscribing! Check your email for confirmation.');
+            e.target.reset();
+        });
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add click handlers to all buttons for demo
+        document.querySelectorAll('button').forEach(btn => {
+            if (!btn.id && !btn.classList.contains('faq-trigger') && !btn.classList.contains('chat-toggle')) {
+                btn.addEventListener('click', (e) => {
+                    if (!e.target.closest('form') && !e.target.closest('#testimonialSlider')) {
+                        showToast('Coming soon! This feature is under development.');
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
